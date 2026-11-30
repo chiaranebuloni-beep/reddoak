@@ -61,7 +61,7 @@
   color: var(--evidenza);
 }
 .pn-cuore {
-  color: var(--evidenza);
+  color: var(--i, #fff); /* il cuore nel colore delle scritte (bianco), tra le parole in evidenza (nere) */
 }
 /* la X per chiudere, in alto a destra, sempre in vista anche scorrendo */
 .pn-chiudi {

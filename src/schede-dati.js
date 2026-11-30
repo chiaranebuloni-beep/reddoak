@@ -107,7 +107,8 @@ export const schede = {
     accento: "#e30049",
     secondo: "#ff8fb0",
     logo: { src: "/progetti/schede/mypushop.png" },
-    claim: ["We\u00a0", "heart", " ", { em: "local shopping." }], // spazio che non va a capo: «We ♥» resta insieme
+    // tutto nero con il cuore bianco (scelta dell'utente). Lo spazio dopo «We» non va a capo: «We ♥» resta insieme
+    claim: [{ em: "We\u00a0" }, "heart", " ", { em: "local shopping." }],
     intro: "La prima app pensata per riportare le persone nei negozi sotto casa.",
     desc: "La prima app pensata per riportare le persone nei negozi, contro centri commerciali ed e-commerce. Si mette a fianco delle attività locali per riportare i clienti in negozio e a spendere sotto casa.",
     punti: [
