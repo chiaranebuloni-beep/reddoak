@@ -257,6 +257,14 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   ed entrano dall'alto, e per meravigliä una classifica in cui le campagne si
   scambiano di posto scivolando (`scorri()`, `scivola()`, `salta()` in
   `src/schede.js`). All'apertura i pezzi del pannello entrano uno dopo l'altro.
+  Poi ancora: per RELATIA l'elemento animato è la PIPELINE del CRM (tre
+  colonne, i contatti passano dall'una all'altra portati da un cursore, e si
+  possono trascinare a mano), idea dell'utente; il suo logo sul pannello è la
+  versione per fondi scuri (`logo.chiaro` in `schede-dati.js`: sbiancandolo
+  l'icona diventava un quadrato bianco). QUIZ PATENTE: il pannello NON è
+  arancione («colore osceno» come sfondo) ma blu, con pulsanti e parola in
+  evidenza arancioni (`pannello` in `schede-dati.js`). Nella hall il suo
+  schermo è ancora arancione: per farlo blu serve rifare le foto della stanza.
   NIENTE SCHERMATE DEI SITI nelle schede (tolte su sua richiesta il 30/11).
   Un solo carattere in tutto il sito; MAI il corsivo.
   Versioni di prima, in ordine: pagine a tinta piatta, fondo neutro con il

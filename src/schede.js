@@ -164,7 +164,21 @@ const PRIMO_PIANO = {
     </div>`,
   "mister-lavaggio": () => htmlLista(LISTE["mister-lavaggio"]),
   mypushop: () => htmlLista(LISTE.mypushop),
-  relatia: () => htmlLista(LISTE.relatia),
+  // Relatia: la pipeline del CRM, con i contatti che passano da una colonna all'altra (anche trascinandoli)
+  relatia: () => {
+    const scheda = ([nome, da], k) => `<li class="pp-card" data-k="${k}" title="${nome}, da ${da}"><i>${iniziali(nome)}</i><b>${nome}</b></li>`;
+    const v = LISTE.relatia.voci;
+    const colonne = [["Nuovi", [0, 1]], ["In trattativa", [2, 3]], ["Clienti", [4]]];
+    return `
+    <div class="vt-primo pr-lead pr-pipeline">
+      <p class="pr-riga"><span><b>Pipeline</b></span><em>in diretta</em></p>
+      <div class="pp-colonne">
+        ${colonne.map(([titolo, quali]) => `<div class="pp-col"><p class="pp-testa">${titolo}<b>${quali.length}</b></p><ul>${quali.map((k) => scheda(v[k], k)).join("")}</ul></div>`).join("")}
+        <svg class="pp-cursore" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" fill="#14110f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="ld-piede">Clienti fedeli <b class="ld-n">128</b></p>
+    </div>`;
+  },
   // le campagne sui social, con le persone raggiunte che salgono
   meraviglia: () => `
     <div class="vt-primo pr-lead pr-campagne">
@@ -191,25 +205,28 @@ export function htmlScheda(id) {
   const p = progetti[id];
   const s = schede[id];
   if (!p || !s) return null;
-  const chiaro = p.inchiostro.toLowerCase() === "#ffffff"; // scritte bianche (quasi tutti) o scure (Quiz Patente, sull'arancione)
+  // il colore del pannello è quello dello schermo LED del progetto nella hall, salvo dove la scheda ne chiede un altro
+  const colore = s.pannello?.colore ?? p.colore;
+  const inchiostro = s.pannello?.inchiostro ?? p.inchiostro;
+  const chiaro = inchiostro.toLowerCase() === "#ffffff"; // scritte bianche (quasi sempre) o scure
   // la parte in evidenza del titolo: nera sui colori vivaci, bianca se le scritte sono scure; sui colori molto
   // scuri (il viola di Relatia) il nero non si leggerebbe, e allora è una tinta chiara dello stesso colore
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(p.colore.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(colore.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   const scuro = 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.12;
-  const evidenza = !chiaro ? "#ffffff" : scuro ? `color-mix(in srgb, ${p.colore} 38%, #fff)` : "#14110f";
+  const evidenza = s.pannello?.evidenza ?? (!chiaro ? "#ffffff" : scuro ? `color-mix(in srgb, ${colore} 38%, #fff)` : "#14110f");
   const claim = s.claim
     .map((c) => (c === "br" ? "<br />" : c === "heart" ? '<span class="pn-cuore">♥</span>' : c.em ? `<em>${pulito(c.em)}</em>` : pulito(c)))
     .join("");
   const logo = s.logo.scritta
     ? `<div class="pn-logo con-scritta"><img src="${s.logo.src}" alt="" /><span>${pulito(s.logo.scritta.join(" "))}</span></div>`
-    : `<div class="pn-logo"><img src="${s.logo.src}" alt="${pulito(p.nome)}" /></div>`;
+    : `<div class="pn-logo${s.logo.chiaro ? " gia-chiaro" : ""}"><img src="${s.logo.chiaro ?? s.logo.src}" alt="${pulito(p.nome)}" /></div>`;
   const banda = `${pulito(p.nome.toUpperCase())} <i>✺</i> `.repeat(14);
   return {
     titolo: p.nome,
-    colore: p.colore,
-    inchiostro: p.inchiostro,
+    colore,
+    inchiostro,
     html: `
-      <article class="pn sk" data-id="${id}" style="--a:${chiaro ? p.colore : p.inchiostro};--a2:${s.secondo};--evidenza:${evidenza}">
+      <article class="pn sk" data-id="${id}" style="--a:${chiaro ? colore : inchiostro};--a2:${s.secondo};--evidenza:${evidenza};--pulsanti:${s.pannello?.pulsanti ?? inchiostro};--scritta-pulsanti:${s.pannello?.scrittaPulsanti ?? colore}">
         <a class="pn-chiudi" href="/" aria-label="Chiudi e torna nella hall"><span aria-hidden="true">×</span></a>
         <div class="pn-corpo">
         <div class="pn-banda" aria-hidden="true"><span>${banda}</span></div>
@@ -277,7 +294,132 @@ const VIVI = {
   },
   "mister-lavaggio": (el) => listaViva(el, LISTE["mister-lavaggio"]),
   mypushop: (el) => listaViva(el, LISTE.mypushop),
-  relatia: (el) => listaViva(el, LISTE.relatia),
+  // La pipeline di Relatia. Da sola: ogni due secondi e mezzo un cursore prende un contatto e lo trascina nella
+  // colonna dopo (Nuovi → In trattativa → Clienti); quando i clienti sono troppi il più vecchio esce e ne arriva
+  // uno nuovo tra i «Nuovi». Chi guarda può anche trascinare i contatti da sé: per qualche secondo il cursore aspetta.
+  relatia(el) {
+    const tavolo = el.querySelector(".pp-colonne");
+    const colonne = [...el.querySelectorAll(".pp-col")];
+    const elenchi = colonne.map((c) => c.querySelector("ul"));
+    const cursore = el.querySelector(".pp-cursore");
+    const conta = el.querySelector(".ld-n");
+    const voci = LISTE.relatia.voci;
+    let clienti = 128;
+    let prossima = 5;
+    let fermoFinoA = 0;
+    const posto = (x) => {
+      // posizione dentro il tavolo, senza contare rotazioni e trasformazioni
+      let l = 0, t = 0;
+      for (let n = x; n && n !== tavolo; n = n.offsetParent) (l += n.offsetLeft), (t += n.offsetTop);
+      return { l, t };
+    };
+    const conteggi = () => colonne.forEach((c, i) => {
+      const b = c.querySelector(".pp-testa b");
+      if (b.textContent !== String(elenchi[i].children.length)) {
+        b.textContent = String(elenchi[i].children.length);
+        salta(b, 1.35);
+      }
+    });
+    // sposta una scheda nella colonna "a": parte da dov'era (o da dove l'ha lasciata chi la trascinava) e atterra
+    const sposta = (carta, a, daDove, conCursore) => {
+      const da = daDove ?? posto(carta);
+      const eraCliente = carta.parentElement === elenchi[2];
+      elenchi[a].append(carta);
+      const dove = posto(carta);
+      const dx = da.l - dove.l, dy = da.t - dove.t;
+      conteggi();
+      if (a === 2 && !eraCliente) {
+        scorri(conta, clienti, ++clienti, (v) => migliaia(Math.round(v)));
+        salta(conta, 1.22);
+      }
+      if (fermo()) return;
+      carta.classList.add("in-volo");
+      const volo = conCursore
+        ? [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: `translate(${dx}px, ${dy}px) scale(1.07) rotate(4deg)`, offset: 0.18 }, { transform: `translate(${dx * 0.12}px, ${dy * 0.12 - 10}px) scale(1.07) rotate(4deg)`, offset: 0.78 }, { transform: "none" }]
+        : [{ transform: `translate(${dx}px, ${dy}px) scale(1.07) rotate(4deg)` }, { transform: "none" }];
+      carta.animate(volo, { duration: conCursore ? 1150 : 420, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }).finished.then(() => carta.classList.remove("in-volo"));
+      if (conCursore) {
+        const c = (x) => `translate(${dove.l + x.dx + 26}px, ${dove.t + x.dy + 14}px)`;
+        cursore.animate(
+          [
+            { opacity: 0, transform: c({ dx: dx - 30, dy: dy + 40 }) },
+            { opacity: 1, transform: c({ dx, dy }), offset: 0.18 },
+            { opacity: 1, transform: c({ dx: dx * 0.12, dy: dy * 0.12 - 10 }), offset: 0.78 },
+            { opacity: 1, transform: c({ dx: 0, dy: 0 }), offset: 0.9 },
+            { opacity: 0, transform: c({ dx: 20, dy: 30 }) },
+          ],
+          { duration: 1500, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
+        );
+      }
+    };
+    // troppi clienti: il più vecchio saluta e torna come contatto nuovo, con un altro nome
+    const ricambio = () => {
+      if (elenchi[2].children.length <= 3) return;
+      const vecchia = elenchi[2].firstElementChild;
+      const rinasce = () => {
+        // il primo nome che in questo momento non è già sul tavolo
+        const presenti = new Set([...tavolo.querySelectorAll(".pp-card b")].filter((b) => !vecchia.contains(b)).map((b) => b.textContent));
+        let scelta = voci[prossima++ % voci.length];
+        for (let i = 0; i < voci.length && presenti.has(scelta[0]); i++) scelta = voci[prossima++ % voci.length];
+        const [nome, da] = scelta;
+        vecchia.querySelector("i").textContent = iniziali(nome);
+        vecchia.querySelector("b").textContent = nome;
+        vecchia.title = `${nome}, da ${da}`;
+        elenchi[0].prepend(vecchia);
+        conteggi();
+        if (!fermo()) vecchia.animate([{ opacity: 0, transform: "translateY(-60%) scale(0.9)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(0.3, 1.3, 0.5, 1)" });
+      };
+      if (fermo()) return rinasce();
+      vecchia.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.8)" }], { duration: 300, easing: "ease-in" }).finished.then(() => vecchia.isConnected && rinasce());
+    };
+    let giro = 0;
+    let ultimo = -1;
+    ciclo(el, 2600, (p) => {
+      const n = Math.floor(performance.now() / 2600);
+      if (n === ultimo || p > 0.5 || performance.now() < fermoFinoA) return;
+      ultimo = n;
+      // a turno: uno dai «Nuovi» alla trattativa, uno dalla trattativa ai «Clienti»
+      const da = giro++ % 2 === 0 && elenchi[1].children.length ? 1 : elenchi[0].children.length ? 0 : 1;
+      const carta = elenchi[da].firstElementChild;
+      if (!carta) return;
+      sposta(carta, da + 1, null, true);
+      setTimeout(ricambio, 1500);
+    });
+    // trascinare a mano: la scheda segue il dito o il mouse e cade nella colonna su cui la si lascia
+    tavolo.addEventListener("pointerdown", (e) => {
+      const carta = e.target.closest(".pp-card");
+      if (!carta || fermo()) return;
+      e.preventDefault();
+      carta.setPointerCapture(e.pointerId);
+      fermoFinoA = Infinity;
+      const partenza = posto(carta);
+      const x0 = e.clientX, y0 = e.clientY;
+      let dx = 0, dy = 0;
+      carta.classList.add("in-volo", "presa");
+      const muovi = (ev) => {
+        dx = ev.clientX - x0;
+        dy = ev.clientY - y0;
+        carta.style.transform = `translate(${dx}px, ${dy}px) scale(1.07) rotate(4deg)`;
+        colonne.forEach((c) => {
+          const r = c.getBoundingClientRect();
+          c.classList.toggle("sotto", ev.clientX >= r.left && ev.clientX <= r.right);
+        });
+      };
+      const lascia = (ev) => {
+        carta.removeEventListener("pointermove", muovi);
+        carta.classList.remove("presa");
+        carta.style.transform = "";
+        const a = colonne.findIndex((c) => c.classList.contains("sotto"));
+        colonne.forEach((c) => c.classList.remove("sotto"));
+        sposta(carta, a < 0 ? elenchi.indexOf(carta.parentElement) : a, { l: partenza.l + dx, t: partenza.t + dy }, false);
+        setTimeout(ricambio, 500);
+        fermoFinoA = performance.now() + 4500;
+      };
+      carta.addEventListener("pointermove", muovi);
+      carta.addEventListener("pointerup", lascia, { once: true });
+      carta.addEventListener("pointercancel", lascia, { once: true });
+    });
+  },
   // Le campagne di meravigliä: una classifica in diretta. A turno una campagna cresce (il numero scorre, la barra
   // si allunga con un riflesso), il totale sale, e se supera quella sopra le righe si scambiano di posto scivolando.
   meraviglia(el) {

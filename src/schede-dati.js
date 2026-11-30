@@ -15,6 +15,9 @@ export const schede = {
     accento: "#1c56b8", // il blu dell'app (la bandiera europea dell'icona)
     secondo: "#6ea8ff",
     logo: { src: "/progetti/schede/quizpatente-icon.png", scritta: ["Quiz Patente", "Ufficiale"] },
+    // Il pannello di Quiz Patente NON prende l'arancione del suo schermo nella hall (per l'utente, come sfondo, è
+    // «osceno»): è blu, il blu dell'app, e l'arancione resta solo nei pulsanti e nella parola in evidenza.
+    pannello: { colore: "#1c56b8", inchiostro: "#ffffff", evidenza: "#F39A2E", pulsanti: "#F39A2E", scrittaPulsanti: "#12357A" },
     claim: ["Prendi la patente ", { em: "divertendoti." }],
     intro: "L'app per preparare l'esame della patente: quiz ministeriali ufficiali, teoria e videolezioni in un posto solo.",
     desc: "Quiz ministeriali ufficiali e simulazioni d'esame da 30 domande in 20 minuti, quiz per argomento, manuale di teoria integrato e ripasso degli errori. L'insegnante può correggere i quiz in tempo reale, le videolezioni approfondiscono ogni argomento e il font EasyReading lo rende accessibile anche a chi ha DSA.",
@@ -38,7 +41,9 @@ export const schede = {
     tag: "CRM · Automazione · AI",
     accento: "#e9336f",
     secondo: "#7c3aed",
-    logo: { src: "/progetti/schede/relatia-scuro.png" },
+    // "chiaro": la versione del logo fatta per i fondi scuri (icona rosa, scritta bianca). Senza, il pannello
+    // sbianca il logo intero e l'icona di Relatia diventa un quadrato bianco pieno.
+    logo: { src: "/progetti/schede/relatia-scuro.png", chiaro: "/progetti/schede/relatia-bianco.svg" },
     claim: ["Dal caos dei contatti", "br", "a ", { em: "clienti fedeli." }],
     intro: "Il CRM che raccoglie i contatti in un posto solo e li trasforma in clienti. Zero Excel, zero perdite di tempo, zero scuse.",
     desc: "I contatti si perdono tra Meta, form, siti e fogli Excel. Relatia li raccoglie in un solo posto, li segmenta da sola e li trasforma in clienti con automazioni che vendono anche mentre dormi. Zero Excel, zero perdite di tempo, zero scuse.",
