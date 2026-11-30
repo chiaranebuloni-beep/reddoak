@@ -178,12 +178,14 @@ la mappa del sito e il riassunto per le AI si aggiornano da soli.
 
 ## Online (dal 27/11/2026, su richiesta dell'utente: «per adesso mettilo su Vercel e su GitHub»)
 
-**PUBBLICARE SEMPRE, senza chiedere**: il 27/11/2026 l'utente ha risposto «Sì, sempre» alla domanda «D'ora in poi
-pubblico da solo ogni modifica, online e su GitHub?». Dopo ogni modifica al sito, una volta controllata: salvare
-nell'archivio (`git commit`), `npm run pubblica` e `git push`, poi riaprire il sito online per verificare. L'utente
-guarda il risultato dal telefono sul sito online, non in locale. Vale per le modifiche al sito; collegare il
-dominio reddoak.com, cambiare la visibilità del progetto su GitHub o altre operazioni sugli account restano da
-chiedere.
+**PUBBLICARE: CHIEDERE PRIMA (in sospeso).** Il 27/11/2026 l'utente aveva risposto «Sì, sempre» alla domanda
+«D'ora in poi pubblico da solo ogni modifica, online e su GitHub?». Il 30/11/2026 però ha fermato una pubblicazione
+in corso con «no non pubblicare online e su git»: avevo cambiato i colori delle schede e pubblicato quando lui
+aveva solo chiesto un parere («cosa ne pensi tu? funziona?»). Finché non dice di nuovo come vuole fare: NON
+pubblicare e NON caricare su GitHub senza il suo sì. E quando chiede un parere, rispondere prima di fare.
+Per pubblicare, quando lo chiede: `git commit`, `npm run pubblica` e `git push`, poi riaprire il sito online per
+verificare. L'utente guarda il risultato dal telefono sul sito online, non in locale. Collegare il dominio
+reddoak.com, cambiare la visibilità del progetto su GitHub o altre operazioni sugli account restano da chiedere.
 
 - **Vercel**: progetto `reddoak3` nella squadra «meraviglia's projects», indirizzo provvisorio
   https://reddoak3.vercel.app . Si ripubblica con `npm run pubblica` (carica i file da questo Mac; `.vercelignore`
@@ -195,7 +197,7 @@ chiedere.
   Vercel e si ripubblica, si apre da solo.
 - **GitHub**: https://github.com/chiaranebuloni-beep/reddoak (creato dall'utente; ramo `main`, identità copiata
   dal progetto domunica). NON è collegato a Vercel: caricare su GitHub non ripubblica il sito, e viceversa. Si
-  carica con `git push` a ogni modifica. Restano FUORI da GitHub,
+  carica con `git push` solo con il suo sì. Restano FUORI da GitHub,
   perché troppo grandi: `blender/stanza.blend` (174 MB, si ricrea con `npm run stanza:crea` ma le modifiche fatte
   a mano in Blender NON sarebbero salvate: tenerne una copia), `blender/risorse/` (si riscarica) e
   `public/stanza/stanza.glb`.
@@ -205,7 +207,7 @@ chiedere.
 
 Vite + three.js senza framework: `index.html`, `src/main.js`, `src/style.css`,
 `src/progetti.js` (testi presi dal sito Reddoak 2). Solo italiano, font Geist.
-È online su Vercel (vedi «Online»): ogni modifica va pubblicata subito, l'utente l'ha chiesto.
+È online su Vercel (vedi «Online»): prima di pubblicare chiedere all'utente.
 
 Impostazione della pagina come engine.land (richieste dell'utente il 27/11/2026:
 «mi piace molto il fatto che il video stia solo nel riquadro», bollini «GO!»,
@@ -244,9 +246,12 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
      in movimento, «che sembrino importanti». Relatia, che non ha numeri, ha
      qui i suoi punti di forza (`forza`);
   3. la scritta nera gigante che scorre (frase del progetto e nome);
-  4. fascia crema: a sinistra un riquadro con la cima del SITO VERO, ferma
-     (`pagina-<id>.webp`), e davanti l'elemento animato (`PRIMO_PIANO` e `VIVI`:
-     il quiz vero/falso per Quiz Patente, le liste «in diretta» per gli altri);
+  4. fascia crema: a sinistra un riquadro nel colore del progetto con
+     l'elemento animato (`PRIMO_PIANO` e `VIVI`: il quiz vero/falso per Quiz
+     Patente, le liste «in diretta» per gli altri). Le SCHERMATE DEI SITI NON
+     CI SONO PIÙ: l'utente le ha fatte togliere il 30/11/2026 («togliamo i
+     siti… le schermate dico»), dopo aver già detto che il sito che scorreva
+     non gli piaceva più;
      a destra il TESTO COMPLETO (`desc`); sotto, tre schede storte con il nastro
      adesivo (`punti`: riassunti miei, l'utente deve rivederli), bianca, rossa
      e nera come in «Chi siamo»;
@@ -255,8 +260,7 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   i testi a una frase li ha rivoluti («cancellavi informazioni che servivano»).
   Per meravigliä il primo numero è «12 mila attività seguite».
   Un solo carattere in tutto il sito: quello "da macchina da scrivere" è stato
-  bocciato («non c'entra niente»), resta solo nella ghianda. Il sito che
-  scorreva da solo nel riquadro «non mi piace più»: resta fermo.
+  bocciato («non c'entra niente»), resta solo nella ghianda.
   Versioni di prima, in ordine: pagine a tinta piatta con l'arancione di Quiz
   Patente (odiato: ora il suo colore è il blu dell'app), fondo neutro con il
   rosso Reddoak uguale per tutti («li voglio con i colori del singolo

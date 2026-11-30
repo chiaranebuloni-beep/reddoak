@@ -113,34 +113,19 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
   align-items: center;
 }
-/* il riquadro con la cima del sito vero (ferma) e, davanti, l'elemento animato */
+/* il riquadro con l'elemento animato del progetto (il quiz, le liste «in diretta»), sul colore del progetto.
+   Prima dietro c'era la schermata del sito vero: l'utente l'ha fatta togliere. */
 .pj-sito {
-  container-type: inline-size; /* le scritte dell'elemento davanti si misurano sulla larghezza del riquadro */
+  container-type: inline-size; /* le scritte dell'elemento si misurano sulla larghezza del riquadro */
   position: relative;
-  aspect-ratio: 1 / 1.08;
-  overflow: hidden;
+  padding: clamp(16px, 2.6vw, 40px);
   border-radius: clamp(18px, 2vw, 30px);
-  background: #e6e2da;
-  box-shadow:
-    0 0 0 1px rgba(20, 17, 15, 0.08),
-    0 30px 60px -30px rgba(60, 40, 20, 0.45);
+  background: linear-gradient(150deg, var(--a), color-mix(in srgb, var(--a) 72%, #14110f));
+  box-shadow: 0 30px 60px -30px rgba(60, 40, 20, 0.45);
   transform: rotate(-1.2deg);
 }
-.pj-pagina {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
-}
 .pj-davanti {
-  position: absolute;
-  left: 4cqw;
-  right: 4cqw;
-  bottom: 4cqw;
-  font-size: clamp(9px, 3.1cqw, 15px);
+  font-size: clamp(10px, 3.3cqw, 16px);
   color: var(--inchiostro);
 }
 .pj-davanti .vt-primo {
@@ -212,9 +197,6 @@
 @media (max-width: 760px) {
   .foglio-progetto .storia {
     grid-template-columns: 1fr;
-  }
-  .pj-sito {
-    aspect-ratio: 1 / 1.16;
   }
   .foglio-progetto .cifre .pj-parola {
     font-size: 22px;

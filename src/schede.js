@@ -3,8 +3,9 @@
 //   1. apertura: etichetta, logo bianco, titolone, una frase, pulsanti
 //   2. i numeri grandi in colonna, che girano come un contatore
 //   3. la scritta nera gigante che scorre
-//   4. fascia crema: a sinistra il sito vero con davanti l'elemento animato (il quiz, le liste «in diretta»),
-//      a destra il testo completo; sotto, tre schede storte attaccate con il nastro adesivo («cosa fa»)
+//   4. fascia crema: a sinistra un riquadro nel colore del progetto con l'elemento animato (il quiz, le liste
+//      «in diretta»), a destra il testo completo; sotto, tre schede storte attaccate con il nastro («cosa fa»).
+//      Le schermate dei siti veri NON ci sono più: l'utente le ha fatte togliere il 30/11/2026
 //   5. saluto finale: invito, pulsanti e il progetto successivo in grande
 // Testi e colori sono in src/schede-dati.js, lo stile proprio in src/schede.css. Le versioni di prima (a riquadri,
 // vetrina 3D, pagina che scorre bianca) sono in src/vecchie/.
@@ -179,7 +180,6 @@ export function htmlScheda(id) {
         <div class="chiaro-fascia">
           <section class="storia">
             <div class="pj-sito">
-              <img class="pj-pagina" src="/progetti/pagina-${id}.webp" alt="Il sito di ${pulito(p.nome)}" loading="lazy" />
               <div class="pj-davanti" aria-hidden="true">${PRIMO_PIANO[id]?.() ?? ""}</div>
             </div>
             <div class="storia-testo">

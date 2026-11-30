@@ -245,11 +245,6 @@ async function avvia() {
   requestAnimationFrame(ciclo);
   mostraRotta(); // se l'indirizzo punta già a una pagina, la apre
   fineCaricamento();
-  // a stanza pronta, con calma, si scaricano già le immagini delle schede: così «VAI!» le apre all'istante
-  const dopo = window.requestIdleCallback ?? ((f) => setTimeout(f, 1500));
-  dopo(() => {
-    for (const id of Object.keys(progetti)) new Image().src = `/progetti/pagina-${id}.webp`;
-  }, { timeout: 4000 });
 }
 
 // ------------------------------------------------------------------ punti cliccabili
