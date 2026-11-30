@@ -81,11 +81,12 @@ export const schede = {
     logo: { src: "/progetti/schede/meraviglia.webp" },
     claim: ["La digital agency che ", { em: "trasforma" }, " il tuo business."],
     intro: "Strategie social su misura e piani editoriali personalizzati per portare alle attività i clienti giusti.",
-    desc: "Strategie social su misura e piani editoriali personalizzati per raggiungere i clienti giusti. Social media advertising, graphic design, branding, web design e modelli di business replicabili. E Regaly, il catalogo premi fedeltà usato da migliaia di attività.",
+    desc: "Strategie social su misura e piani editoriali personalizzati per raggiungere i clienti giusti. Social media advertising, graphic design, branding, web design e modelli di business replicabili.",
     punti: [
-      ["Social su misura", "Strategie e piani editoriali personalizzati, con social media advertising per raggiungere i clienti giusti."],
+      // Regaly (il catalogo premi) NON va citato: l'utente ha detto che non c'è più
+      ["Social su misura", "Strategie social e piani editoriali personalizzati, pensati per ogni attività."],
+      ["Pubblicità che arriva", "Social media advertising per raggiungere i clienti giusti."],
       ["Dal marchio al sito", "Graphic design, branding e web design, con modelli di business replicabili."],
-      ["Regaly", "Il catalogo premi fedeltà usato da migliaia di attività."],
     ],
     stats: [
       // la prima è quella che conta di più per l'utente: finisce nel cartellino sulla finestra

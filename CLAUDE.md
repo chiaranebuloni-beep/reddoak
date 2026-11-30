@@ -248,6 +248,15 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   miei, da far rivedere), «I numeri» che girano (`numero()`, classe
   `.partiti`), pulsanti. Su telefono una colonna, con la banda in alto.
   «Chi siamo» resta una pagina intera che sale dal basso.
+  Il pannello gli piace («molto, molto, molto meglio»). Ritocchi chiesti dopo:
+  niente etichetta «Cosa fa» («bruttino»): i tre punti sono righe numerate con
+  un bollino nero, senza titoletto; via REGALY da meravigliä («non c'è più»:
+  non citarlo mai, né nei testi né nei punti); elementi «in diretta» animati
+  «in modo figo e contemporaneo»: puntino che pulsa, numeri che scorrono
+  invece di cambiare di colpo, etichette che saltano, righe che escono di lato
+  ed entrano dall'alto, e per meravigliä una classifica in cui le campagne si
+  scambiano di posto scivolando (`scorri()`, `scivola()`, `salta()` in
+  `src/schede.js`). All'apertura i pezzi del pannello entrano uno dopo l'altro.
   NIENTE SCHERMATE DEI SITI nelle schede (tolte su sua richiesta il 30/11).
   Un solo carattere in tutto il sito; MAI il corsivo.
   Versioni di prima, in ordine: pagine a tinta piatta, fondo neutro con il

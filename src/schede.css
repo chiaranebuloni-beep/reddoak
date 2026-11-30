@@ -187,41 +187,65 @@
   font-weight: 500;
   line-height: 1.35;
 }
-.pn-etichetta {
-  margin: clamp(22px, 2.6vw, 34px) 0 10px;
-  font-family: var(--titoli);
-  font-size: clamp(15px, 1.5vw, 20px);
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--evidenza);
-}
 .pn-punti,
 .pn-numeri {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* i tre punti: righe numerate con un bollino nero (come le bande), titolo nel carattere dei titoli, una riga di testo */
 .pn-punti {
+  margin-top: clamp(20px, 2.4vw, 30px);
+  border-top: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+.pn-punti li {
   display: grid;
-  gap: 8px;
-  font-size: clamp(15px, 1.25vw, 17.5px);
-  line-height: 1.38;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.pn-punti i {
+  display: grid;
+  place-items: center;
+  min-width: 2.5em;
+  height: 1.8em;
+  border-radius: 99px;
+  background: #14110f;
+  color: #fff;
+  font-family: var(--titoli);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 900;
+}
+.pn-punti p {
+  margin: 0;
 }
 .pn-punti b {
-  font-weight: 800;
+  display: block;
+  font-family: var(--titoli);
+  font-size: clamp(15.5px, 1.4vw, 19px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
-.pn-punti b::after {
-  content: ". ";
+.pn-punti span {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
+  line-height: 1.36;
+  opacity: 0.94;
 }
 .pn-numeri {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
   gap: 14px 20px;
+  margin-top: clamp(20px, 2.4vw, 30px);
 }
 .pn-numeri li {
-  padding-top: 10px;
-  border-top: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  padding-top: 0;
 }
 .pn-numeri p {
   display: flex;
@@ -271,6 +295,36 @@
 }
 .pn-bottone:hover {
   transform: scale(1.05);
+}
+
+/* quando il pannello compare, i pezzi entrano uno dopo l'altro */
+.pn-sinistra > *,
+.pn-destra > *,
+.pn-punti li,
+.pn-numeri li {
+  animation: pn-entra 0.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  animation-delay: calc(0.14s + var(--n, 0) * 0.07s);
+}
+.pn-sinistra > :nth-child(2) { --n: 2; }
+.pn-destra > :nth-child(1) { --n: 1; }
+.pn-destra > :nth-child(2) { --n: 2; }
+.pn-destra > :nth-child(3) { --n: 3; }
+.pn-destra > :nth-child(4) { --n: 4; }
+.pn-destra > :nth-child(5) { --n: 6; }
+.pn-destra > :nth-child(6) { --n: 8; }
+.pn-punti li:nth-child(1), .pn-numeri li:nth-child(1) { --n: 5; }
+.pn-punti li:nth-child(2), .pn-numeri li:nth-child(2) { --n: 6; }
+.pn-punti li:nth-child(3), .pn-numeri li:nth-child(3) { --n: 7; }
+.pn-numeri li:nth-child(4) { --n: 8; }
+@keyframes pn-entra {
+  from { opacity: 0; transform: translateY(20px); }
+}
+/* il titolo sale da sotto, come i titoloni di «Chi siamo» */
+.pn-titolo {
+  animation-name: pn-titolo;
+}
+@keyframes pn-titolo {
+  from { opacity: 0; transform: translateY(40px) rotate(2deg); }
 }
 
 @media (max-width: 820px) {
@@ -538,6 +592,84 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--a) 45%, #fff), var(--a));
   transform-origin: left;
   transition: transform 0.9s var(--molle);
+}
+
+/* ---------------------------------------------------------------- animazioni degli elementi «in diretta» */
+/* il puntino che pulsa accanto a «in diretta» */
+.pr-lead .pr-riga em {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.pr-lead .pr-riga em::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ld-pulsa 1.5s ease-out infinite;
+}
+@keyframes ld-pulsa {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+  100% { box-shadow: 0 0 0 0.55em transparent; }
+}
+/* quando una campagna cresce, sulla sua barra passa un riflesso */
+.pr-campagne .ld-lista s {
+  position: relative;
+}
+.pr-campagne .ld-lista li.mosso s::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+  animation: ld-riflesso 0.9s ease-out both;
+}
+@keyframes ld-riflesso {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.ld-lista u,
+.ld-piede b {
+  display: inline-block; /* serve a farli "saltare" quando cambiano */
+}
+/* Quiz Patente: il segnale entra con un rimbalzo, la risposta giusta si spunta e compare «Risposta esatta» */
+.pr-quiz .q-risposte {
+  position: relative;
+}
+.pr-quiz .q-esito {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5em);
+  padding: 0.35em 0.9em;
+  border-radius: 99px;
+  background: #1faa59;
+  color: #fff;
+  font-size: 0.86em;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) translateY(0.6em) scale(0.8);
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--molle);
+}
+.pr-quiz .q-esito::after {
+  content: " ✓";
+}
+.pr-quiz.risposta-vero .q-esito,
+.pr-quiz.risposta-falso .q-esito {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+.pr-quiz.risposta-vero .q-v::after,
+.pr-quiz.risposta-falso .q-f::after {
+  content: " ✓";
+}
+.pr-quiz:not(.cambia) .q-segnale {
+  animation: q-rimbalza 0.7s var(--molle) both;
+}
+@keyframes q-rimbalza {
+  from { transform: scale(0.6) rotate(-14deg); opacity: 0; }
 }
 
 /* ---------------------------------------------------------------- i numeri che girano, come un contatore */

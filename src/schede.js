@@ -73,30 +73,82 @@ const htmlLista = (c) => `
         .join("")}</ul>
       <p class="ld-piede">${c.piede} <b class="ld-n">${migliaia(c.parte)}</b></p>
     </div>`;
+
+// ---- piccoli attrezzi per animare gli elementi «in diretta»
+// un numero che scorre dal valore vecchio al nuovo invece di cambiare di colpo
+function scorri(el, da, a, scrivi, ms = 700) {
+  if (fermo()) return void (el.textContent = scrivi(a));
+  const inizio = performance.now();
+  const passo = (t) => {
+    if (!el.isConnected) return;
+    const p = Math.min(1, (t - inizio) / ms);
+    el.textContent = scrivi(da + (a - da) * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+// le righe cambiano posto scivolando: si segna dov'erano, si cambia l'ordine, e ognuna parte da dov'era
+function scivola(righe, cambia) {
+  const prima = new Map(righe.map((r) => [r, r.offsetTop]));
+  cambia();
+  if (fermo()) return;
+  for (const r of righe) {
+    const d = prima.get(r) - r.offsetTop;
+    if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(0.3, 1.25, 0.5, 1)" });
+  }
+}
+// un saltello, per segnalare che qualcosa è appena cambiato
+const salta = (el, quanto = 1.16) => !fermo() && el.animate([{ transform: `scale(${quanto})` }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" });
+
+// Le liste «in diretta»: ogni 1,7 secondi tocca alla riga che aspetta da più tempo. Avanza di una fase (l'etichetta
+// salta e cambia colore); alla terza il numero in fondo sale scorrendo; al giro dopo la riga esce di lato e ne
+// entra una nuova dall'alto, mentre le altre scivolano giù.
 function listaViva(el, c) {
-  const righe = [...el.querySelectorAll(".ld-lista li")];
+  const lista = el.querySelector(".ld-lista");
   const conta = el.querySelector(".ld-n");
-  const voce = righe.map((_, k) => k);
-  const fase = righe.map((_, k) => k % 3);
+  const coda = [...lista.children].map((riga, k) => ({ riga, voce: k, fase: k % 3 }));
   let totale = c.parte;
-  let prossima = righe.length;
+  let prossima = coda.length;
   let ultimo = -1;
   ciclo(el, 1700, (p) => {
     const giro = Math.floor(performance.now() / 1700);
     if (giro === ultimo || p > 0.5) return;
     ultimo = giro;
-    const k = giro % righe.length;
-    if (fase[k] === 2) {
-      voce[k] = prossima++ % c.voci.length;
-      righe[k].querySelector("i").textContent = iniziali(c.voci[voce[k]][0]);
-      righe[k].querySelector("span").innerHTML = c.riga(c.voci[voce[k]]);
-      fase[k] = 0;
-    } else if (++fase[k] === 2) conta.textContent = migliaia((totale += c.sale));
-    righe[k].dataset.fase = String(fase[k]);
-    righe[k].querySelector("u").textContent = c.etichetta(c.voci[voce[k]], fase[k]);
-    righe[k].classList.remove("mosso");
-    void righe[k].offsetWidth;
-    righe[k].classList.add("mosso");
+    const x = coda.shift();
+    coda.push(x);
+    const { riga } = x;
+    const scrivi = () => {
+      riga.dataset.fase = String(x.fase);
+      riga.querySelector("u").textContent = c.etichetta(c.voci[x.voce], x.fase);
+    };
+    if (x.fase < 2) {
+      x.fase++;
+      scrivi();
+      salta(riga.querySelector("u"));
+      riga.classList.remove("mosso");
+      void riga.offsetWidth;
+      riga.classList.add("mosso");
+      if (x.fase === 2) {
+        scorri(conta, totale, (totale += c.sale), (v) => migliaia(Math.round(v)));
+        salta(conta, 1.22);
+      }
+      return;
+    }
+    // la riga ha finito: esce, e al suo posto (in cima) ne arriva una nuova
+    const nuova = () => {
+      x.voce = prossima++ % c.voci.length;
+      x.fase = 0;
+      riga.querySelector("i").textContent = iniziali(c.voci[x.voce][0]);
+      riga.querySelector("span").innerHTML = c.riga(c.voci[x.voce]);
+      scrivi();
+      scivola([...lista.children].filter((r) => r !== riga), () => lista.prepend(riga));
+      if (!fermo()) riga.animate([{ opacity: 0, transform: "translateY(-70%) scale(0.94)" }, { opacity: 1, transform: "none" }], { duration: 520, easing: "cubic-bezier(0.3, 1.3, 0.5, 1)" });
+    };
+    if (fermo()) return nuova();
+    riga.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(26%)" }], { duration: 320, easing: "ease-in", fill: "forwards" }).finished.then((anim) => {
+      anim.cancel();
+      if (riga.isConnected) nuova();
+    });
   });
 }
 
@@ -107,7 +159,7 @@ const PRIMO_PIANO = {
       <p class="pr-riga"><span>Domanda <b class="q-n">12</b>/30</span><em class="q-tempo">08:14</em></p>
       <svg class="q-segnale" viewBox="0 0 100 96"></svg>
       <p class="q-testo"></p>
-      <p class="q-risposte"><span class="q-v">Vero</span><span class="q-f">Falso</span></p>
+      <p class="q-risposte"><span class="q-v">Vero</span><span class="q-f">Falso</span><b class="q-esito">Risposta esatta</b></p>
       <p class="q-punti">${"<i></i>".repeat(10)}</p>
     </div>`,
   "mister-lavaggio": () => htmlLista(LISTE["mister-lavaggio"]),
@@ -169,12 +221,10 @@ export function htmlScheda(id) {
           <p class="pn-categoria">${pulito(p.categoria)}</p>
           <h1 class="pn-titolo">${claim}</h1>
           <p class="pn-frase">${pulito(s.intro)}</p>
-          <h2 class="pn-etichetta">Cosa fa</h2>
-          <ul class="pn-punti">${s.punti.map(([t, d]) => `<li><b>${pulito(t)}</b><span>${pulito(d)}</span></li>`).join("")}</ul>
+          <ul class="pn-punti">${s.punti.map(([t, d], i) => `<li><i>0${i + 1}</i><p><b>${pulito(t)}</b><span>${pulito(d)}</span></p></li>`).join("")}</ul>
           ${
             s.stats
-              ? `<h2 class="pn-etichetta">I numeri</h2>
-          <ul class="pn-numeri">${s.stats.map((st) => `<li><p>${numero(st)}</p><span>${pulito(st.label)}</span></li>`).join("")}</ul>`
+              ? `<ul class="pn-numeri">${s.stats.map((st) => `<li><p>${numero(st)}</p><span>${pulito(st.label)}</span></li>`).join("")}</ul>`
               : ""
           }
           <p class="pn-azioni">${s.bottoni
@@ -228,29 +278,42 @@ const VIVI = {
   "mister-lavaggio": (el) => listaViva(el, LISTE["mister-lavaggio"]),
   mypushop: (el) => listaViva(el, LISTE.mypushop),
   relatia: (el) => listaViva(el, LISTE.relatia),
+  // Le campagne di meravigliä: una classifica in diretta. A turno una campagna cresce (il numero scorre, la barra
+  // si allunga con un riflesso), il totale sale, e se supera quella sopra le righe si scambiano di posto scivolando.
   meraviglia(el) {
-    const righe = [...el.querySelectorAll(".ld-lista li")];
+    const lista = el.querySelector(".ld-lista");
     const conta = el.querySelector(".ld-n");
-    const mille = CAMPAGNE.map((c) => c[3]);
+    const righe = [...lista.children].map((riga, k) => ({ riga, mille: CAMPAGNE[k][3] }));
+    const scritta = (v) => `+${v.toFixed(1).replace(".0", "").replace(".", ",")}k`;
+    const somma = () => righe.reduce((a, r) => a + r.mille, 0) * 1000;
+    const barra = (r) => (r.riga.querySelector("s b").style.transform = `scaleX(${(r.mille / (r.mille + 9)).toFixed(3)})`);
+    righe.forEach((r) => {
+      r.riga.querySelector("u").textContent = scritta(r.mille);
+      barra(r);
+    });
+    conta.textContent = Math.round(somma()).toLocaleString("it-IT");
     let ultimo = -1;
-    const disegna = () => {
-      righe.forEach((r, k) => {
-        r.querySelector("u").textContent = `+${mille[k].toFixed(1).replace(".0", "").replace(".", ",")}k`;
-        r.querySelector("s b").style.transform = `scaleX(${(mille[k] / (mille[k] + 9)).toFixed(3)})`;
-      });
-      conta.textContent = Math.round(mille.reduce((a, b) => a + b, 0) * 1000).toLocaleString("it-IT");
-    };
-    disegna();
-    ciclo(el, 1500, (p) => {
-      const giro = Math.floor(performance.now() / 1500);
+    ciclo(el, 1600, (p) => {
+      const giro = Math.floor(performance.now() / 1600);
       if (giro === ultimo || p > 0.5) return;
       ultimo = giro;
-      const k = giro % righe.length;
-      mille[k] += 0.3 + ((giro * 7) % 5) / 10;
-      righe[k].classList.remove("mosso");
-      void righe[k].offsetWidth;
-      righe[k].classList.add("mosso");
-      disegna();
+      // cresce più spesso chi sta in basso, così la classifica si muove
+      const r = righe[Math.random() < 0.6 ? 1 + Math.floor(Math.random() * (righe.length - 1)) : 0];
+      const primaSomma = somma();
+      const prima = r.mille;
+      r.mille += 0.8 + Math.random() * 2.6;
+      scorri(r.riga.querySelector("u"), prima, r.mille, scritta);
+      salta(r.riga.querySelector("u"));
+      barra(r);
+      r.riga.classList.remove("mosso");
+      void r.riga.offsetWidth;
+      r.riga.classList.add("mosso");
+      scorri(conta, primaSomma, somma(), (v) => Math.round(v).toLocaleString("it-IT"));
+      const ordine = [...righe].sort((a, b) => b.mille - a.mille);
+      if (ordine.some((x, i) => lista.children[i] !== x.riga)) {
+        righe.splice(0, righe.length, ...ordine);
+        scivola(ordine.map((x) => x.riga), () => ordine.forEach((x) => lista.append(x.riga)));
+      }
     });
   },
 };
