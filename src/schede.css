@@ -1,7 +1,8 @@
-/* Le schede dei progetti sono fatte come «Chi siamo» e ne usano le classi (.foglio, .titolone, .sommario, .cifre,
-   .scorre, .chiaro-fascia, .storia, .valori, .saluto: sono in style.css). Qui c'è solo quello che hanno di
-   proprio: il colore del progetto (--a, messo da schede.js) al posto del rosso Reddoak, il logo, il riquadro
-   con il sito vero e l'elemento animato, i numeri che girano, il progetto successivo.
+/* Le schede dei progetti sono fatte come «Chi siamo»: stesse classi (.foglio, .titolone, .sommario, .cifre,
+   .scorre, .chiaro-fascia, .storia, .valori, .saluto: sono in style.css) e stessi colori (rosso Reddoak, bianco,
+   nero, crema). Qui c'è solo quello che hanno di proprio: il logo, il riquadro con il sito vero e l'elemento
+   animato, i numeri che girano, il progetto successivo. Il colore del progetto (--a, messo da schede.js) resta
+   solo dentro le cose sue: l'elemento animato e l'etichetta «Il progetto».
    Le versioni di prima sono in src/vecchie/. */
 .sk {
   --molle: cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -159,16 +160,7 @@
   font-size: clamp(16.5px, 1.4vw, 20px);
   color: rgba(20, 17, 15, 0.74);
 }
-/* le tre schede storte: bianca, nel colore del progetto, nera; il nastro adesivo prende il colore del progetto */
-.foglio-progetto .valori article:nth-child(2) {
-  background: var(--a);
-}
-.foglio-progetto .nastro-adesivo {
-  background: color-mix(in srgb, var(--a) 82%, transparent);
-}
-.foglio-progetto .valori article:nth-child(2) .nastro-adesivo {
-  background: rgba(20, 17, 15, 0.82);
-}
+/* le tre schede storte restano come in «Chi siamo»: bianca, rossa e nera, con il nastro adesivo rosso e nero */
 
 /* ---------------------------------------------------------------- 5. saluto finale */
 .pj-fine {

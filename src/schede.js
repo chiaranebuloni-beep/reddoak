@@ -1,5 +1,5 @@
 // Le schede dei progetti (si aprono con «VAI!»), fatte come la pagina «Chi siamo» (idea dell'utente): una pagina
-// che scorre, tutta nel colore del progetto, con gli stessi pezzi e le stesse classi di «Chi siamo» (src/style.css).
+// che scorre, con gli stessi pezzi, le stesse classi (src/style.css) e gli STESSI COLORI di «Chi siamo».
 //   1. apertura: etichetta, logo bianco, titolone, una frase, pulsanti
 //   2. i numeri grandi in colonna, che girano come un contatore
 //   3. la scritta nera gigante che scorre
@@ -161,7 +161,9 @@ export function htmlScheda(id) {
   const nastro = frasi.map((f) => `<span>${pulito(f)}</span><i>✺</i>`).join("");
   return {
     titolo: p.nome,
-    colore: s.accento,
+    // gli stessi colori di «Chi siamo» per tutti i progetti: rosso Reddoak, bianco, nero e crema. Il colore del
+    // progetto (--a) resta solo nelle cose sue: il sito, l'elemento animato, l'etichetta «Il progetto»
+    colore: "#FB0020",
     inchiostro: "#ffffff",
     html: `
       <article class="foglio foglio-progetto sk" data-id="${id}" style="--a:${s.accento};--a2:${s.secondo}">

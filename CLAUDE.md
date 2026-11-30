@@ -228,8 +228,12 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   basso; «Torna nella hall» le chiude.
 - Scheda di un progetto: FATTA COME «CHI SIAMO» (idea dell'utente del
   30/11/2026: «riusciamo a fare le schede di ogni singolo progetto come il chi
-  siamo?»). Una pagina che scorre, tutta nel colore del progetto (`accento` in
-  `src/schede-dati.js`), con le stesse classi di «Chi siamo» in `src/style.css`
+  siamo?»). Una pagina che scorre, con gli STESSI COLORI di «Chi siamo» per
+  tutti i progetti (rosso Reddoak, bianco, nero, crema: «intendevo anche i
+  colori»; la prima prova, ogni scheda nel colore del suo progetto, non era
+  quello che voleva). Il colore del progetto (`accento` in
+  `src/schede-dati.js`) resta solo nelle cose sue: l'elemento animato e
+  l'etichetta «Il progetto». Stesse classi di «Chi siamo» in `src/style.css`
   (`.foglio`, `.titolone`, `.sommario`, `.cifre`, `.scorre`, `.chiaro-fascia`,
   `.storia`, `.valori`, `.saluto`); `src/schede.js` la costruisce,
   `src/schede.css` ha solo quello che le schede hanno di proprio. In ordine:
@@ -244,8 +248,8 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
      (`pagina-<id>.webp`), e davanti l'elemento animato (`PRIMO_PIANO` e `VIVI`:
      il quiz vero/falso per Quiz Patente, le liste «in diretta» per gli altri);
      a destra il TESTO COMPLETO (`desc`); sotto, tre schede storte con il nastro
-     adesivo (`punti`: riassunti miei, l'utente deve rivederli), bianca, nel
-     colore del progetto e nera;
+     adesivo (`punti`: riassunti miei, l'utente deve rivederli), bianca, rossa
+     e nera come in «Chi siamo»;
   5. saluto finale: invito, pulsanti e «Prossimo progetto» con il nome gigante.
   Non togliere contenuti dalle schede senza chiederglielo: quando ho accorciato
   i testi a una frase li ha rivoluti («cancellavi informazioni che servivano»).
