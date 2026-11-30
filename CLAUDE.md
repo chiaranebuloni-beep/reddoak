@@ -226,45 +226,45 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
 - Pagine dentro il riquadro, sopra la stanza, con indirizzo proprio:
   `/progetti/<id>/` e `/chi-siamo/` (testi in `src/reddoak.js`). Salgono dal
   basso; «Torna nella hall» le chiude.
-- Scheda di un progetto: «A RIQUADRI», UNA SCHERMATA SOLA con dentro tutto, su
-  fondo bianco (`src/schede.js` struttura, `src/schede-dati.js` testi e colori,
-  `src/schede.css` stile, collegato da `index.html`). Scelta dall'utente il
-  27/11 su un suo esempio («preferisco questa versione nuova»): etichetta e
-  titolo sottile in minuscolo al centro, sotto una griglia di tessere con gli
-  angoli tondi:
-  1. a sinistra, alta quanto la griglia, la cima del SITO VERO, FERMA
-     (`pagina-<id>.webp`: il sito che scorreva da solo «non mi piace più»),
-     con il logo in alto e davanti un pezzo di interfaccia
-     animato (`PRIMO_PIANO` e `VIVI`: il quiz vero/falso per Quiz Patente, le
-     liste «in diretta» per gli altri, in `LISTE`/`CAMPAGNE`);
-  2. grigia, «Il progetto»: il TESTO COMPLETO (`desc`) e i pulsanti. Alta solo
-     quanto il suo testo: grande, con il vuoto sopra, non gli piaceva;
-  3. nel colore del progetto: il primo numero di `stats`, quello che conta;
-  4. nera: gli altri numeri (per Relatia, che non ne ha, i punti di forza `forza`).
-  I numeri GIRANO come un contatore all'apertura e quando ci si passa sopra
-  (`numero()` e classe `.partiti`): l'utente li vuole in movimento, «che
-  sembrino importanti».
-  L'utente guarda l'anteprima a 620 punti di larghezza: anche lì deve stare
-  tutto in una schermata. Su telefono le tessere vanno una sotto l'altra e il
-  logo del progetto sta al centro, tra etichetta e titolo (`.bq-marchio`), non
-  sul riquadro del sito: richiesta dell'utente.
+- Scheda di un progetto: FATTA COME «CHI SIAMO» (idea dell'utente del
+  30/11/2026: «riusciamo a fare le schede di ogni singolo progetto come il chi
+  siamo?»). Una pagina che scorre, tutta nel colore del progetto (`accento` in
+  `src/schede-dati.js`), con le stesse classi di «Chi siamo» in `src/style.css`
+  (`.foglio`, `.titolone`, `.sommario`, `.cifre`, `.scorre`, `.chiaro-fascia`,
+  `.storia`, `.valori`, `.saluto`); `src/schede.js` la costruisce,
+  `src/schede.css` ha solo quello che le schede hanno di proprio. In ordine:
+  1. apertura: etichetta, logo in bianco, titolone (la parte in evidenza è
+     nera), una frase (`intro`), pulsanti bianchi;
+  2. i numeri grandi in colonna, che GIRANO come un contatore all'apertura e
+     al passaggio del mouse (`numero()`, classe `.partiti`): l'utente li vuole
+     in movimento, «che sembrino importanti». Relatia, che non ha numeri, ha
+     qui i suoi punti di forza (`forza`);
+  3. la scritta nera gigante che scorre (frase del progetto e nome);
+  4. fascia crema: a sinistra un riquadro con la cima del SITO VERO, ferma
+     (`pagina-<id>.webp`), e davanti l'elemento animato (`PRIMO_PIANO` e `VIVI`:
+     il quiz vero/falso per Quiz Patente, le liste «in diretta» per gli altri);
+     a destra il TESTO COMPLETO (`desc`); sotto, tre schede storte con il nastro
+     adesivo (`punti`: riassunti miei, l'utente deve rivederli), bianca, nel
+     colore del progetto e nera;
+  5. saluto finale: invito, pulsanti e «Prossimo progetto» con il nome gigante.
   Non togliere contenuti dalle schede senza chiederglielo: quando ho accorciato
   i testi a una frase li ha rivoluti («cancellavi informazioni che servivano»).
   Per meravigliä il primo numero è «12 mila attività seguite».
   Un solo carattere in tutto il sito: quello "da macchina da scrivere" è stato
-  bocciato («non c'entra niente»), resta solo nella ghianda.
-  Bocciati, in ordine: pagine a tinta piatta del colore del progetto (odiava
-  l'arancione di Quiz Patente), fondo neutro con il rosso Reddoak uguale per
-  tutti, disegni in ASCII art, la copia pari pari delle schede del sito Reddoak
-  2, le scenette a forme piatte («troppo bambineschi»), il telefono davanti al
-  sito, le card con una foto presa dal sito, i cartellini di vetro larghi, la
-  pagina che scorre a sezioni («preferivo un'unica schermata in cui c'era un
-  po' tutto»), e la scheda con testo a sinistra e vetrina 3D a destra (gli
-  sembrava che «qualcosa non andasse»). Le ultime due sono in `src/vecchie/`.
-  Vuole «wow, come un sito fatto da esperti».
+  bocciato («non c'entra niente»), resta solo nella ghianda. Il sito che
+  scorreva da solo nel riquadro «non mi piace più»: resta fermo.
+  Versioni di prima, in ordine: pagine a tinta piatta con l'arancione di Quiz
+  Patente (odiato: ora il suo colore è il blu dell'app), fondo neutro con il
+  rosso Reddoak uguale per tutti («li voglio con i colori del singolo
+  progetto»), disegni in ASCII art, la copia delle schede del sito Reddoak 2,
+  le scenette a forme piatte («troppo bambineschi»), il telefono davanti al
+  sito, le card con una foto presa dal sito, la pagina bianca che scorre a
+  sezioni, la scheda con vetrina 3D, e la scheda «a riquadri» su una schermata
+  sola (gli era piaciuta, poi ha avuto l'idea di «Chi siamo»). Le ultime tre
+  sono in `src/vecchie/`.
   Le immagini le rifà `node blender/cattura_vetrine.mjs`. «Prossimo progetto» è
-  nella barra rossa in basso a sinistra mentre una scheda è aperta; scorrendo
-  una pagina il logo Reddoak in alto si nasconde.
+  anche nella barra rossa in basso a sinistra mentre una scheda è aperta;
+  scorrendo una pagina il logo Reddoak in alto si nasconde.
 - Menu: due gruppi affiancati, «I progetti» e «Reddoak» (Chi siamo, Contatti),
   divisi da un filo. La voce «La hall» è stata tolta su richiesta.
 - «Chi siamo»: come le sezioni del primo sito Reddoak che piacciono all'utente:

@@ -776,9 +776,6 @@ address {
   padding-right: 0.22em;
   font-style: normal;
 }
-.foglio-progetto .scorre {
-  color: color-mix(in srgb, var(--i) 22%, transparent);
-}
 /* fascia chiara: la storia dal 2014 e i tre valori, come nel primo sito Reddoak */
 .chiaro-fascia {
   margin: clamp(48px, 7vw, 100px) calc(clamp(20px, 5vw, 72px) * -1) 0;

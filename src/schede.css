@@ -1,163 +1,227 @@
-/* Le schede dei progetti, «a riquadri»: fondo bianco, etichetta e titolo al centro, sotto una griglia di tessere
-   con gli angoli tondi. Il colore del progetto (--a, messo da schede.js) è un accento. Tutto vale solo dentro .sk.
-   Le versioni di prima (vetrina 3D, pagina che scorre) sono in src/vecchie/. */
+/* Le schede dei progetti sono fatte come «Chi siamo» e ne usano le classi (.foglio, .titolone, .sommario, .cifre,
+   .scorre, .chiaro-fascia, .storia, .valori, .saluto: sono in style.css). Qui c'è solo quello che hanno di
+   proprio: il colore del progetto (--a, messo da schede.js) al posto del rosso Reddoak, il logo, il riquadro
+   con il sito vero e l'elemento animato, i numeri che girano, il progetto successivo.
+   Le versioni di prima sono in src/vecchie/. */
 .sk {
   --molle: cubic-bezier(0.3, 1.5, 0.5, 1);
-  --inchiostro: #121013;
   --tenue: rgba(18, 16, 19, 0.6);
   --filo: rgba(18, 16, 19, 0.12);
-  position: relative;
-  min-height: 100%;
-  padding: 96px clamp(22px, 5vw, 88px) clamp(20px, 2.4vw, 36px);
-  overflow: hidden;
-  background: #fff;
+}
+.foglio-progetto em {
+  font-style: normal; /* MAI il corsivo: la parte in evidenza cambia solo colore */
   color: var(--inchiostro);
-  isolation: isolate;
-}
-/* un alone leggero del colore del progetto dietro al titolo, fermo */
-.sk::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -24vw;
-  left: 50%;
-  width: 70vw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--a) 20%, transparent), transparent 64%);
-  filter: blur(30px);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-/* all'apertura titolo e tessere entrano uno dopo l'altro */
-.bq-testa > *,
-.bq-t {
-  animation: sk-entra 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.bq-testa > :nth-child(2) { animation-delay: 0.05s; }
-.bq-sito { animation-delay: 0.1s; }
-.bq-grigio { animation-delay: 0.16s; }
-.bq-colore { animation-delay: 0.22s; }
-.bq-nero { animation-delay: 0.28s; }
-@keyframes sk-entra {
-  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
-}
-.sk-tag {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 clamp(18px, 2vw, 28px);
-  /* stesso carattere del resto del sito: quello "da macchina da scrivere" all'utente non c'entrava niente */
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--tenue);
-}
-.sk-tag b {
-  font-weight: 700;
-  color: var(--a);
-}
-.sk-tag b::after {
-  content: "";
-  display: inline-block;
-  width: 34px;
-  height: 1px;
-  margin-left: 12px;
-  vertical-align: middle;
-  background: var(--filo);
-}
-.sk-logo img {
-  display: block;
-  height: clamp(30px, 3vw, 46px);
-  max-width: 100%;
-  object-fit: contain;
-  object-position: left center;
-}
-.sk-logo.con-scritta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.sk-logo.con-scritta img {
-  height: clamp(40px, 3.6vw, 54px);
-  border-radius: 24%;
-}
-.sk-logo.con-scritta span {
-  font-size: clamp(18px, 1.7vw, 25px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.sk-logo.con-scritta br {
-  display: none;
-}
-.sk-logo.con-scritta b::before {
-  content: " ";
-}
-.sk-logo.con-scritta b {
-  font-weight: 600;
-  color: var(--a);
 }
 .sk-cuore {
   display: inline-block;
-  color: var(--a);
-  animation: sk-batte 1.3s ease-in-out infinite;
+  color: var(--inchiostro);
 }
-@keyframes sk-batte {
-  18% { transform: scale(1.2); }
-  36% { transform: scale(1); }
+
+/* ---------------------------------------------------------------- 1. apertura */
+/* il logo del progetto, in bianco sul colore */
+.pj-logo {
+  margin: 0 0 clamp(18px, 2.4vw, 34px);
 }
-.sk-azioni {
+.pj-logo img {
+  display: block;
+  height: clamp(34px, 3.6vw, 56px);
+  max-width: min(100%, 420px);
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+}
+.pj-logo.con-scritta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 22px;
-  margin: clamp(22px, 2.4vw, 34px) 0 0;
-}
-.sk-bottone {
-  display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 7px 7px 7px 22px;
-  border-radius: 999px;
-  background: var(--inchiostro);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background 0.35s, transform 0.35s var(--molle);
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
-.sk-bottone span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--a);
-  transition: transform 0.35s var(--molle), background 0.35s;
+.pj-logo.con-scritta img {
+  height: clamp(46px, 4.6vw, 68px);
+  border-radius: 24%;
+  filter: none; /* l'icona dell'app resta a colori */
 }
-.sk-bottone:hover {
-  background: var(--a);
-  transform: scale(1.03);
+/* il titolo è una frase intera, più lunga di quello di «Chi siamo»: un po' meno gigante, così sta in poche righe */
+.foglio-progetto .titolone {
+  max-width: 14ch;
+  font-size: clamp(42px, 8vw, 142px);
+  text-wrap: balance;
 }
-.sk-bottone:hover span {
-  background: #fff;
-  color: var(--a);
-  transform: rotate(45deg);
+.foglio-progetto .titolone span + span b {
+  transition-delay: 0.25s;
 }
-.sk-bottone.vuoto {
-  padding: 16px 4px;
-  border-radius: 0;
-  background: none;
+.foglio-progetto .sommario {
+  max-width: 40ch;
+}
+.pj-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: clamp(24px, 2.8vw, 38px) 0 0;
+}
+.pj-azioni .bottone span {
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 0.3s var(--molle);
+}
+.pj-azioni .bottone:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* ---------------------------------------------------------------- 2. i numeri */
+.pj-numero {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.cifre .giri {
+  display: inline-flex;
+}
+/* le colonne delle cifre sono fatte di <span>: non devono prendere lo stile delle scritte sotto i numeri */
+.cifre .giri span {
+  margin-top: 0;
+  font-size: 1em;
+}
+.pj-numero > i {
+  font-style: normal;
+  font-size: clamp(16px, 1.7vw, 26px);
+  font-weight: 800;
+}
+.cifre .pj-parola {
+  font-size: clamp(24px, 2.7vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  white-space: normal;
+}
+
+/* ---------------------------------------------------------------- 3. la scritta che scorre: nera, come in «Chi siamo» */
+.foglio-progetto .scorre {
   color: var(--inchiostro);
-  box-shadow: inset 0 -1px 0 var(--inchiostro);
 }
-.sk-bottone.vuoto span {
-  width: auto;
-  height: auto;
-  background: none;
+
+/* ---------------------------------------------------------------- 4. fascia crema */
+.foglio-progetto .storia {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  align-items: center;
+}
+/* il riquadro con la cima del sito vero (ferma) e, davanti, l'elemento animato */
+.pj-sito {
+  container-type: inline-size; /* le scritte dell'elemento davanti si misurano sulla larghezza del riquadro */
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  border-radius: clamp(18px, 2vw, 30px);
+  background: #e6e2da;
+  box-shadow:
+    0 0 0 1px rgba(20, 17, 15, 0.08),
+    0 30px 60px -30px rgba(60, 40, 20, 0.45);
+  transform: rotate(-1.2deg);
+}
+.pj-pagina {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.pj-davanti {
+  position: absolute;
+  left: 4cqw;
+  right: 4cqw;
+  bottom: 4cqw;
+  font-size: clamp(9px, 3.1cqw, 15px);
+  color: var(--inchiostro);
+}
+.pj-davanti .vt-primo {
+  border-radius: 1.4em;
+}
+.foglio-progetto .storia-testo .occhiello {
+  margin-bottom: 12px;
+  color: var(--a);
+  opacity: 1;
+}
+.foglio-progetto .storia h2 {
+  font-size: clamp(28px, 3.4vw, 52px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+.foglio-progetto .storia-testo p {
+  font-size: clamp(16.5px, 1.4vw, 20px);
+  color: rgba(20, 17, 15, 0.74);
+}
+/* le tre schede storte: bianca, nel colore del progetto, nera; il nastro adesivo prende il colore del progetto */
+.foglio-progetto .valori article:nth-child(2) {
+  background: var(--a);
+}
+.foglio-progetto .nastro-adesivo {
+  background: color-mix(in srgb, var(--a) 82%, transparent);
+}
+.foglio-progetto .valori article:nth-child(2) .nastro-adesivo {
+  background: rgba(20, 17, 15, 0.82);
+}
+
+/* ---------------------------------------------------------------- 5. saluto finale */
+.pj-fine {
+  display: grid;
+  gap: 18px;
+}
+.pj-fine .pj-azioni {
+  margin: 0;
+}
+/* il progetto successivo, a tutta larghezza, al posto della scritta «reddoak» */
+.pj-prossimo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  column-gap: 20px;
+  margin-top: clamp(28px, 5vw, 72px);
+  padding-top: 22px;
+  border-top: 2px solid color-mix(in srgb, currentColor 40%, transparent);
   color: inherit;
+  text-decoration: none;
+}
+.pj-prossimo span {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.pj-prossimo b,
+.pj-prossimo i {
+  font-family: var(--titoli);
+  font-style: normal;
+  font-size: clamp(40px, 9vw, 150px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  transition: transform 0.35s var(--molle);
+}
+.saluto .pj-prossimo:hover {
+  text-decoration: none;
+}
+.pj-prossimo:hover i {
+  transform: translateX(12px);
+}
+
+@media (max-width: 760px) {
+  .foglio-progetto .storia {
+    grid-template-columns: 1fr;
+  }
+  .pj-sito {
+    aspect-ratio: 1 / 1.16;
+  }
+  .foglio-progetto .cifre .pj-parola {
+    font-size: 22px;
+  }
 }
 
 /* ---------------------------------------------------------------- l'elemento animato davanti al sito */
@@ -384,316 +448,6 @@
   transition: transform 0.9s var(--molle);
 }
 
-/* ================================================================ la scheda «a riquadri» (.sk.bq)
-   Come l'esempio mandato dall'utente: etichetta e titolo al centro, sotto una griglia di tessere con gli angoli
-   tondi: il sito vero con l'elemento animato davanti, una grigia con il testo, una nel colore del progetto con
-   il numero più importante, una nera con gli altri. Titolo sottile in minuscolo, come nell'esempio. */
-.sk.bq {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(16px, 2.2vw, 30px);
-  padding-top: 96px;
-}
-.bq-testa {
-  display: grid;
-  justify-items: center;
-  gap: clamp(10px, 1.2vw, 16px);
-  text-align: center;
-}
-.bq .sk-tag {
-  margin: 0;
-}
-/* Il logo del progetto c'è due volte: sul riquadro del sito (.bq-logo, schermi larghi) e qui al centro, tra
-   etichetta e titolo (.bq-marchio). Su telefono si vede solo questo: l'utente lo vuole «al centro», non sopra il
-   riquadro dove scorrono sito e animazioni. */
-.bq-marchio {
-  display: none;
-}
-.bq-claim {
-  max-width: 20ch;
-  margin: 0;
-  font-size: clamp(28px, 4.1vw, 64px);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.052em;
-  text-wrap: balance;
-}
-.bq-claim em {
-  font-style: normal;
-  color: var(--a);
-}
-.bq-griglia {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  /* a sinistra il sito, alto quanto tutta la griglia; a destra, sopra, il riquadro del testo (alto solo quanto
-     serve al suo testo: all'utente quello grande, con il vuoto sopra, non piaceva) e sotto i due dei numeri */
-  grid-template-columns: 1.12fr 1fr 1fr;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: clamp(10px, 1.2vw, 18px);
-}
-.bq-t {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: clamp(14px, 1.7vw, 26px);
-  overflow: hidden;
-  border-radius: clamp(16px, 1.9vw, 28px);
-  list-style: none;
-}
-.bq-etichetta {
-  margin: 0;
-  font-size: clamp(12.5px, 1vw, 15px);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--tenue);
-}
-.bq-etichetta::first-letter {
-  text-transform: uppercase;
-}
-/* 1. il sito vero che scorre, con il logo in alto e l'elemento animato in basso */
-.bq-sito {
-  grid-row: 1 / 3;
-  padding: 0;
-  background: #ececef;
-  box-shadow: inset 0 0 0 1px var(--filo);
-}
-.bq-pagina {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%; /* la cima del sito vero, FERMA: il sito che scorreva da solo all'utente non piace più */
-}
-.bq-logo {
-  position: absolute;
-  top: clamp(10px, 1.2vw, 16px);
-  left: clamp(10px, 1.2vw, 16px);
-  padding: 9px 13px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 10px 24px -12px rgba(18, 16, 19, 0.5);
-}
-.bq-logo .sk-logo img {
-  height: clamp(20px, 1.8vw, 28px);
-}
-.bq-logo .sk-logo.con-scritta img {
-  height: clamp(26px, 2.2vw, 34px);
-}
-.bq-logo .sk-logo.con-scritta span {
-  font-size: clamp(14px, 1.2vw, 17px);
-}
-.bq-davanti {
-  position: absolute;
-  left: clamp(10px, 1.2vw, 16px);
-  right: clamp(10px, 1.2vw, 16px);
-  bottom: clamp(10px, 1.2vw, 16px);
-  font-size: clamp(8.5px, 1.5cqh, 13.5px);
-}
-.bq-davanti .vt-primo {
-  border-radius: clamp(12px, 1.4vw, 20px);
-}
-/* 2. grigia: il testo completo e i pulsanti */
-.bq-grigio {
-  grid-column: 2 / 4;
-  display: flex;
-  flex-direction: column;
-  background: #f3f3f5;
-}
-.bq-desc {
-  max-width: 66ch;
-  margin: clamp(8px, 1vw, 14px) 0 0;
-  font-size: clamp(14.5px, 1.25vw, 19px);
-  line-height: 1.42;
-  letter-spacing: -0.012em;
-  text-wrap: pretty;
-}
-.bq-grigio .sk-azioni {
-  margin-top: clamp(14px, 1.6vw, 22px);
-}
-/* 3. nel colore del progetto: il numero che conta di più */
-.bq-colore {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  background: var(--a);
-  color: #fff;
-}
-.bq-colore .bq-etichetta {
-  color: rgba(255, 255, 255, 0.86);
-}
-.bq-numero {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin: 0;
-}
-.bq-numero b {
-  font-size: clamp(40px, 5.4vw, 84px);
-  font-weight: 500;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-  font-variant-numeric: tabular-nums;
-}
-.bq-numero > i {
-  font-style: normal;
-  font-size: clamp(15px, 1.5vw, 22px);
-  font-weight: 500;
-}
-.bq-parola {
-  margin: 0;
-  font-size: clamp(22px, 2.8vw, 42px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-/* 4. nera: gli altri numeri, uno per riga */
-.bq-nero {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: var(--inchiostro);
-  color: #fff;
-}
-.bq-nero li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0.55em 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-.bq-nero li:first-child {
-  border-top: 0;
-}
-.bq-nero li > span {
-  font-size: clamp(12.5px, 1vw, 14.5px);
-  color: rgba(255, 255, 255, 0.74);
-}
-.bq-nero li > span::first-letter {
-  text-transform: uppercase;
-}
-.bq-nero p {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  margin: 0;
-  white-space: nowrap;
-}
-.bq-nero b {
-  font-size: clamp(21px, 2.5vw, 38px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-}
-.bq-nero p > i {
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--a) 50%, #fff);
-}
-.bq-nero p.parola {
-  font-size: clamp(15px, 1.5vw, 21px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  white-space: normal;
-}
-@media (max-width: 900px), (max-height: 600px) {
-  /* alla misura stretta (l'utente guarda l'anteprima a 620 punti) stessa griglia, più compatta: una schermata */
-  .sk.bq {
-    gap: 12px;
-    padding-top: 74px;
-    padding-bottom: 14px;
-  }
-  .bq-claim {
-    font-size: clamp(26px, 5vw, 34px);
-  }
-  .bq-griglia {
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 10px;
-  }
-  .bq-desc {
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .bq-grigio .sk-azioni {
-    gap: 6px 14px;
-    margin-top: 12px;
-  }
-  .bq-grigio .sk-bottone {
-    font-size: 14.5px;
-  }
-  .bq-numero {
-    flex-wrap: wrap;
-    gap: 2px 6px;
-  }
-  .bq-numero b {
-    font-size: 46px;
-  }
-  /* nel riquadro nero stretto: prima il numero, grande, e sotto la sua scritta */
-  .bq-nero li {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 0.5em 0;
-  }
-  .bq-nero b {
-    font-size: 28px;
-  }
-  .bq-nero li > span {
-    font-size: 12px;
-    line-height: 1.25;
-  }
-}
-@media (max-width: 520px) {
-  /* su telefono le tessere vanno una sotto l'altra */
-  .bq-griglia {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-  }
-  .bq-sito {
-    grid-row: auto;
-    height: 440px;
-  }
-  .bq-logo {
-    display: none;
-  }
-  .bq-marchio {
-    display: block;
-    margin: 4px 0 2px;
-  }
-  .bq-marchio .sk-logo img {
-    height: 36px;
-    margin-inline: auto;
-    object-position: center;
-  }
-  .bq-marchio .sk-logo.con-scritta {
-    justify-content: center;
-  }
-  .bq-marchio .sk-logo.con-scritta img {
-    height: 44px;
-    margin-inline: 0;
-  }
-  .bq-grigio {
-    grid-column: auto;
-  }
-  .bq-davanti {
-    font-size: 11.5px;
-  }
-  .bq-nero li {
-    flex-direction: row;
-    align-items: baseline;
-  }
-  .bq-nero li > span {
-    font-size: 13.5px;
-  }
-}
-
 /* ---------------------------------------------------------------- i numeri che girano, come un contatore */
 /* Ogni cifra è una colonna con i numeri da 0 a 9 ripetuti: all'apertura (classe .partiti, messa da schede.js)
    scorre veloce e si ferma sulla cifra giusta, una dopo l'altra. Richiesta dell'utente: i numeri devono
@@ -723,15 +477,9 @@
   transform: translateY(calc((30 + var(--d)) * -1em));
 }
 
-/* ---------------------------------------------------------------- finestre strette, tablet e telefono */
-.pagina:has(.sk) {
-  container-type: size; /* per misurare la vetrina sull'altezza della pagina (cqh) */
-}
 @media (prefers-reduced-motion: reduce) {
   .sk,
-  .sk *,
-  .sk::before,
-  .sk::after {
+  .sk * {
     animation: none !important;
     transition: none !important;
   }

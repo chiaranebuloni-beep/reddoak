@@ -1,10 +1,13 @@
-// Le schede dei progetti (si aprono con «VAI!»), «a riquadri» come l'esempio scelto dall'utente: su fondo bianco,
-// etichetta e titolo al centro e sotto una griglia di tessere. Una schermata sola con dentro tutto.
-//   1. il sito vero che scorre, con il logo in alto e davanti l'elemento animato (il quiz, le liste «in diretta»)
-//   2. grigia: il testo completo e i pulsanti
-//   3. nel colore del progetto: il numero che conta di più
-//   4. nera: gli altri numeri
-// Testi e colori sono in src/schede-dati.js, lo stile in src/schede.css. Le versioni di prima sono in src/vecchie/.
+// Le schede dei progetti (si aprono con «VAI!»), fatte come la pagina «Chi siamo» (idea dell'utente): una pagina
+// che scorre, tutta nel colore del progetto, con gli stessi pezzi e le stesse classi di «Chi siamo» (src/style.css).
+//   1. apertura: etichetta, logo bianco, titolone, una frase, pulsanti
+//   2. i numeri grandi in colonna, che girano come un contatore
+//   3. la scritta nera gigante che scorre
+//   4. fascia crema: a sinistra il sito vero con davanti l'elemento animato (il quiz, le liste «in diretta»),
+//      a destra il testo completo; sotto, tre schede storte attaccate con il nastro adesivo («cosa fa»)
+//   5. saluto finale: invito, pulsanti e il progetto successivo in grande
+// Testi e colori sono in src/schede-dati.js, lo stile proprio in src/schede.css. Le versioni di prima (a riquadri,
+// vetrina 3D, pagina che scorre bianca) sono in src/vecchie/.
 import { progetti } from "./progetti.js";
 import { schede } from "./schede-dati.js";
 
@@ -133,66 +136,68 @@ function numero(st) {
   return `<b class="giri" role="img" aria-label="${pulito(testo)}">${cifre}</b><i>${pulito(st.unit)}</i>`;
 }
 
-// A riquadri, come nell'esempio dell'utente: etichetta e titolo al centro, sotto quattro tessere.
-//   1. il sito vero che scorre, con il logo in alto e davanti l'elemento animato (il quiz, le liste)
-//   2. grigia: il testo completo e i pulsanti
-//   3. nel colore del progetto: il numero che conta di più
-//   4. nera: gli altri numeri
-// Chi non ha numeri (Relatia) mette nelle ultime due i suoi punti di forza.
-function riquadri(id, s, x) {
-  const [primo, ...altri] = s.stats ?? [];
-  const colore = primo
-    ? `<p class="bq-etichetta">${pulito(primo.label)}</p><p class="bq-numero">${numero(primo)}</p>`
-    : `<p class="bq-etichetta">In breve</p><p class="bq-parola">${pulito(s.forza[0])}</p>`;
-  const nero = primo
-    ? altri.map((st) => `<li><span>${pulito(st.label)}</span><p>${numero(st)}</p></li>`).join("")
-    : s.forza.slice(1).map((f) => `<li><p class="parola">${pulito(f)}</p></li>`).join("");
-  return `
-        <header class="bq-testa">
-          <p class="sk-tag"><b>${x.posto}</b>${pulito(s.tag)}</p>
-          <div class="bq-marchio">${x.logo}</div>
-          <h1 class="bq-claim">${x.claim}</h1>
-        </header>
-        <div class="bq-griglia">
-          <section class="bq-t bq-sito">
-            <img class="bq-pagina" src="/progetti/pagina-${id}.webp" alt="" />
-            <div class="bq-logo" aria-hidden="true">${x.logo}</div>
-            <div class="bq-davanti" aria-hidden="true">${PRIMO_PIANO[id]?.() ?? ""}</div>
-          </section>
-          <section class="bq-t bq-grigio">
-            <p class="bq-etichetta">Il progetto</p>
-            <p class="bq-desc">${pulito(s.desc)}</p>
-            <p class="sk-azioni">${x.pulsanti}</p>
-          </section>
-          <section class="bq-t bq-colore">${colore}</section>
-          <ul class="bq-t bq-nero">${nero}</ul>
-        </div>`;
-}
-
 export function htmlScheda(id) {
   const p = progetti[id];
   const s = schede[id];
   if (!p || !s) return null;
   const ids = Object.keys(progetti);
-  const x = {
-    posto: String(ids.indexOf(id) + 1).padStart(2, "0"),
-    claim: s.claim
-      .map((c) => (c === "br" ? "<br />" : c === "heart" ? '<span class="sk-cuore">♥</span>' : c.em ? `<em>${pulito(c.em)}</em>` : pulito(c)))
-      .join(""),
-    logo: s.logo.scritta
-      ? `<div class="sk-logo con-scritta"><img src="${s.logo.src}" alt="" /><span>${pulito(s.logo.scritta[0])}<br /><b>${pulito(s.logo.scritta[1])}</b></span></div>`
-      : `<div class="sk-logo"><img src="${s.logo.src}" alt="${pulito(p.nome)}" /></div>`,
-    pulsanti: s.bottoni
-      .map((b) => `<a class="sk-bottone${b.vuoto ? " vuoto" : ""}" href="${pulito(b.url)}" target="_blank" rel="noopener noreferrer">${pulito(b.testo)} <span aria-hidden="true">↗</span></a>`)
-      .join(""),
-  };
+  const posto = String(ids.indexOf(id) + 1).padStart(2, "0");
+  const dopo = prossimoProgetto(id);
+  const claim = s.claim
+    .map((c) => (c === "br" ? "<br />" : c === "heart" ? '<span class="sk-cuore">♥</span>' : c.em ? `<em>${pulito(c.em)}</em>` : pulito(c)))
+    .join("");
+  const logo = s.logo.scritta
+    ? `<div class="pj-logo con-scritta"><img src="${s.logo.src}" alt="" /><span>${pulito(s.logo.scritta.join(" "))}</span></div>`
+    : `<div class="pj-logo"><img src="${s.logo.src}" alt="${pulito(p.nome)}" /></div>`;
+  const pulsanti = (chiaro) =>
+    s.bottoni
+      .map((b, i) => `<a class="bottone${i || chiaro ? " chiaro" : ""}" href="${pulito(b.url)}" target="_blank" rel="noopener noreferrer">${pulito(b.testo)} <span aria-hidden="true">↗</span></a>`)
+      .join("");
+  const cifre = s.stats
+    ? s.stats.map((st) => `<li><p class="pj-numero">${numero(st)}</p><span>${pulito(st.label)}</span></li>`).join("")
+    : // chi non ha numeri (Relatia) mette qui i suoi punti di forza
+      s.forza.map((f) => `<li><b class="pj-parola">${pulito(f)}</b></li>`).join("");
+  const frasi = [p.frase.replace(/\.$/, ""), p.nome];
+  const nastro = frasi.map((f) => `<span>${pulito(f)}</span><i>✺</i>`).join("");
   return {
     titolo: p.nome,
-    colore: "#ffffff",
-    inchiostro: "#14110f",
+    colore: s.accento,
+    inchiostro: "#ffffff",
     html: `
-      <article class="sk bq" data-id="${id}" style="--a:${s.accento};--a2:${s.secondo}">
-        ${riquadri(id, s, x)}
+      <article class="foglio foglio-progetto sk" data-id="${id}" style="--a:${s.accento};--a2:${s.secondo}">
+        <header class="testata">
+          <p class="occhiello">${posto} · ${pulito(s.tag)}</p>
+          ${logo}
+          <h1 class="titolone"><span><b>${claim}</b></span></h1>
+          <p class="sommario">${pulito(s.intro)}</p>
+          <p class="pj-azioni">${pulsanti(false)}</p>
+        </header>
+        <ul class="cifre">${cifre}</ul>
+        <div class="scorre" aria-hidden="true"><div>${nastro.repeat(6)}</div></div>
+        <div class="chiaro-fascia">
+          <section class="storia">
+            <div class="pj-sito">
+              <img class="pj-pagina" src="/progetti/pagina-${id}.webp" alt="Il sito di ${pulito(p.nome)}" loading="lazy" />
+              <div class="pj-davanti" aria-hidden="true">${PRIMO_PIANO[id]?.() ?? ""}</div>
+            </div>
+            <div class="storia-testo">
+              <p class="occhiello">Il progetto</p>
+              <h2>${pulito(p.frase)}</h2>
+              <p>${pulito(s.desc)}</p>
+            </div>
+          </section>
+          <section class="valori">
+            ${s.punti.map(([nome, testo], i) => `<article><i class="nastro-adesivo"></i><span>0${i + 1}</span><h3>${pulito(nome)}</h3><p>${pulito(testo)}</p></article>`).join("")}
+          </section>
+        </div>
+        <footer class="saluto">
+          <h2>${s.foto?.app ? "Provala<br />sul tuo<br />telefono." : "Guardalo<br />dal vivo."}</h2>
+          <div class="pj-fine">
+            <p class="pj-azioni">${pulsanti(false)}</p>
+          </div>
+          <a class="pj-prossimo" href="/progetti/${dopo}/"><span>Prossimo progetto</span><b>${pulito(progetti[dopo].nome)}</b><i aria-hidden="true">→</i></a>
+          <p class="legale"><span>Un progetto Reddoak</span><a href="/chi-siamo/">Chi siamo</a></p>
+        </footer>
       </article>`,
   };
 }
@@ -275,7 +280,7 @@ export function avviaScheda(radice) {
   // i numeri partono a girare appena la scheda è salita, e rigirano quando ci si passa sopra con il mouse
   setTimeout(() => radice.classList.add("partiti"), 380);
   if (fermo()) return;
-  radice.querySelectorAll(".bq-colore, .bq-nero li").forEach((zona) =>
+  radice.querySelectorAll(".cifre li").forEach((zona) =>
     zona.addEventListener("pointerenter", (e) => {
       if (e.pointerType !== "mouse") return;
       const colonne = [...zona.querySelectorAll(".rl-n")];
