@@ -7,3 +7,4 @@ node_modules
 dist
 public/stanza/stanza.glb
 public/stanza/cielo.jpg
+pubblica.mjs
