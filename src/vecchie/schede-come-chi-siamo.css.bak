@@ -1,0 +1,465 @@
+/* Le schede dei progetti sono fatte come «Chi siamo»: stesse classi (.foglio, .titolone, .sommario, .cifre,
+   .scorre, .chiaro-fascia, .storia, .valori, .saluto: sono in style.css) e stessi colori (rosso Reddoak, bianco,
+   nero, crema). Qui c'è solo quello che hanno di proprio: il logo, il riquadro con il sito vero e l'elemento
+   animato, i numeri che girano, il progetto successivo. Il colore del progetto (--a, messo da schede.js) resta
+   solo dentro le cose sue: l'elemento animato e l'etichetta «Il progetto».
+   Le versioni di prima sono in src/vecchie/. */
+.sk {
+  --molle: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --tenue: rgba(18, 16, 19, 0.6);
+  --filo: rgba(18, 16, 19, 0.12);
+}
+.foglio-progetto em {
+  font-style: normal; /* MAI il corsivo: la parte in evidenza cambia solo colore */
+  color: var(--inchiostro);
+}
+/* il cuore di «We ♥ local shopping»: resta in riga con le parole (la regola di «Chi siamo» per le righe del
+   titolone, `.titolone span`, lo manderebbe a capo da solo) */
+.titolone .sk-cuore {
+  display: inline;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  color: var(--inchiostro);
+}
+
+/* ---------------------------------------------------------------- 1. apertura */
+/* il logo del progetto, in bianco sul colore */
+.pj-logo {
+  margin: 0 0 clamp(18px, 2.4vw, 34px);
+}
+.pj-logo img {
+  display: block;
+  height: clamp(34px, 3.6vw, 56px);
+  max-width: min(100%, 420px);
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+}
+.pj-logo.con-scritta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.pj-logo.con-scritta img {
+  height: clamp(46px, 4.6vw, 68px);
+  border-radius: 24%;
+  filter: none; /* l'icona dell'app resta a colori */
+}
+/* il titolo è una frase intera, più lunga di quello di «Chi siamo»: un po' meno gigante, così sta in poche righe */
+.foglio-progetto .titolone {
+  max-width: 14ch;
+  font-size: clamp(42px, 8vw, 142px);
+  text-wrap: balance;
+}
+.foglio-progetto .titolone span + span b {
+  transition-delay: 0.25s;
+}
+.foglio-progetto .sommario {
+  max-width: 40ch;
+}
+.pj-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: clamp(24px, 2.8vw, 38px) 0 0;
+}
+.pj-azioni .bottone span {
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 0.3s var(--molle);
+}
+.pj-azioni .bottone:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* ---------------------------------------------------------------- 2. i numeri */
+.pj-numero {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.cifre .giri {
+  display: inline-flex;
+}
+/* le colonne delle cifre sono fatte di <span>: non devono prendere lo stile delle scritte sotto i numeri */
+.cifre .giri span {
+  margin-top: 0;
+  font-size: 1em;
+}
+.pj-numero > i {
+  font-style: normal;
+  font-size: clamp(16px, 1.7vw, 26px);
+  font-weight: 800;
+}
+.cifre .pj-parola {
+  font-size: clamp(24px, 2.7vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  white-space: normal;
+}
+
+/* ---------------------------------------------------------------- 3. la scritta che scorre: nera, come in «Chi siamo» */
+.foglio-progetto .scorre {
+  color: var(--inchiostro);
+}
+
+/* ---------------------------------------------------------------- 4. fascia crema */
+.foglio-progetto .storia {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  align-items: center;
+}
+/* il riquadro con l'elemento animato del progetto (il quiz, le liste «in diretta»), sul colore del progetto.
+   Prima dietro c'era la schermata del sito vero: l'utente l'ha fatta togliere. */
+.pj-sito {
+  container-type: inline-size; /* le scritte dell'elemento si misurano sulla larghezza del riquadro */
+  position: relative;
+  padding: clamp(16px, 2.6vw, 40px);
+  border-radius: clamp(18px, 2vw, 30px);
+  background: linear-gradient(150deg, var(--a), color-mix(in srgb, var(--a) 72%, #14110f));
+  box-shadow: 0 30px 60px -30px rgba(60, 40, 20, 0.45);
+  transform: rotate(-1.2deg);
+}
+.pj-davanti {
+  font-size: clamp(10px, 3.3cqw, 16px);
+  color: var(--inchiostro);
+}
+.pj-davanti .vt-primo {
+  border-radius: 1.4em;
+}
+.foglio-progetto .storia-testo .occhiello {
+  margin-bottom: 12px;
+  color: var(--a);
+  opacity: 1;
+}
+.foglio-progetto .storia h2 {
+  font-size: clamp(28px, 3.4vw, 52px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+.foglio-progetto .storia-testo p {
+  font-size: clamp(16.5px, 1.4vw, 20px);
+  color: rgba(20, 17, 15, 0.74);
+}
+/* le tre schede storte restano come in «Chi siamo»: bianca, rossa e nera, con il nastro adesivo rosso e nero */
+
+/* ---------------------------------------------------------------- 5. saluto finale */
+.pj-fine {
+  display: grid;
+  gap: 18px;
+}
+.pj-fine .pj-azioni {
+  margin: 0;
+}
+/* il progetto successivo, a tutta larghezza, al posto della scritta «reddoak» */
+.pj-prossimo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  column-gap: 20px;
+  margin-top: clamp(28px, 5vw, 72px);
+  padding-top: 22px;
+  border-top: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+  color: inherit;
+  text-decoration: none;
+}
+.pj-prossimo span {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.pj-prossimo b,
+.pj-prossimo i {
+  font-family: var(--titoli);
+  font-style: normal;
+  font-size: clamp(40px, 9vw, 150px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  transition: transform 0.35s var(--molle);
+}
+.saluto .pj-prossimo:hover {
+  text-decoration: none;
+}
+.pj-prossimo:hover i {
+  transform: translateX(12px);
+}
+
+@media (max-width: 760px) {
+  .foglio-progetto .storia {
+    grid-template-columns: 1fr;
+  }
+  .foglio-progetto .cifre .pj-parola {
+    font-size: 22px;
+  }
+}
+
+/* ---------------------------------------------------------------- l'elemento animato davanti al sito */
+/* un pezzo di interfaccia che racconta il progetto: il quiz vero/falso, le liste «in diretta» */
+.vt-primo {
+  position: relative;
+  padding: 1.1em;
+  border-radius: 1.5em;
+  background: #fff;
+  line-height: 1.3;
+  box-shadow:
+    0 0 0 1px rgba(18, 16, 19, 0.06),
+    0 40px 70px -30px rgba(18, 16, 19, 0.55),
+    0 70px 110px -50px color-mix(in srgb, var(--a) 70%, #000);
+}
+.vt-primo p,
+.vt-primo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vt-primo .pr-riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  font-size: 0.92em;
+  color: var(--tenue);
+}
+.vt-primo .pr-riga b {
+  color: var(--inchiostro);
+}
+.vt-primo .pr-riga em {
+  padding: 0.25em 0.75em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--a) 10%, #fff);
+  color: var(--a);
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Quiz Patente: la domanda */
+.pr-quiz .q-segnale {
+  display: block;
+  width: 42%;
+  margin: 1em auto 0.7em;
+  filter: drop-shadow(0 0.5em 0.6em rgba(18, 16, 19, 0.18));
+}
+.pr-quiz .q-testo {
+  min-height: 3.9em;
+  font-size: 1.04em;
+  font-weight: 500;
+  text-align: center;
+}
+.pr-quiz .q-segnale,
+.pr-quiz .q-testo {
+  transition: opacity 0.3s, transform 0.4s var(--molle);
+}
+.pr-quiz.cambia .q-segnale,
+.pr-quiz.cambia .q-testo {
+  opacity: 0;
+  transform: translateY(0.5em) scale(0.96);
+}
+.pr-quiz .q-risposte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+  margin-top: 0.7em;
+}
+.pr-quiz .q-risposte span {
+  padding: 0.7em 0;
+  border-radius: 0.9em;
+  background: color-mix(in srgb, var(--a) 9%, #fff);
+  color: var(--a);
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.35s, color 0.35s, transform 0.4s var(--molle);
+}
+.pr-quiz.risposta-vero .q-v,
+.pr-quiz.risposta-falso .q-f {
+  background: #1faa59;
+  color: #fff;
+  transform: scale(1.05);
+}
+.pr-quiz .q-punti {
+  display: flex;
+  gap: 0.35em;
+  margin-top: 0.9em;
+}
+.pr-quiz .q-punti i {
+  flex: 1;
+  height: 0.38em;
+  border-radius: 99px;
+  background: rgba(18, 16, 19, 0.1);
+  transition: background 0.4s;
+}
+.pr-quiz .q-punti i.ok {
+  background: #1faa59;
+}
+
+/* Relatia: i contatti in diretta */
+.pr-lead .ld-lista {
+  display: grid;
+  gap: 0.5em;
+  margin: 0.8em 0;
+}
+.pr-lead .ld-lista li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.55em 0.65em;
+  border-radius: 0.95em;
+  background: #f6f5f9;
+}
+.pr-lead .ld-lista li.mosso {
+  animation: ld-lampo 0.9s ease-out;
+}
+@keyframes ld-lampo {
+  0% { background: color-mix(in srgb, var(--a) 22%, #fff); transform: scale(1.03); }
+}
+.pr-lead .ld-lista i {
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  color: #fff;
+  font-style: normal;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.pr-lead .ld-lista span {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.86em;
+  color: var(--tenue);
+}
+.pr-lead .ld-lista span b {
+  font-size: 1.12em;
+  color: var(--inchiostro);
+}
+.pr-lead .ld-lista u {
+  white-space: nowrap;
+  padding: 0.28em 0.7em;
+  border-radius: 99px;
+  background: rgba(18, 16, 19, 0.07);
+  font-size: 0.82em;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.4s, color 0.4s;
+}
+.pr-lead li[data-fase="1"] u {
+  background: color-mix(in srgb, var(--a2) 16%, #fff);
+  color: var(--a2);
+}
+.pr-lead li[data-fase="2"] u {
+  background: var(--a);
+  color: #fff;
+}
+.pr-lead .ld-piede {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 0.75em;
+  border-top: 1px solid var(--filo);
+  color: var(--tenue);
+}
+.pr-lead .ld-piede b {
+  font-size: 1.7em;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--inchiostro);
+  font-variant-numeric: tabular-nums;
+}
+
+/* myPushop: i negozi vicini (stessa impostazione dei contatti di Relatia): offerta → salvata → in negozio */
+.pr-negozi .ld-lista i {
+  background: linear-gradient(135deg, var(--a), color-mix(in srgb, var(--a) 60%, var(--a2)));
+}
+.pr-negozi .ld-lista u {
+  background: color-mix(in srgb, var(--a) 9%, #fff);
+  color: var(--a);
+}
+.pr-negozi li[data-fase="1"] u {
+  background: color-mix(in srgb, var(--a) 22%, #fff);
+  color: var(--a);
+}
+
+/* Mister Lavaggio: i lavaggi della giornata, in arrivo → lavaggio → fatto */
+.pr-lavaggi li[data-fase="1"] u {
+  background: color-mix(in srgb, var(--a2) 18%, #fff);
+  color: var(--a);
+}
+
+/* meravigliä: le campagne in diretta (stessa impostazione dei contatti di Relatia, con una barra per canale) */
+.pr-campagne .ld-lista li {
+  row-gap: 0.5em;
+}
+.pr-campagne .ld-lista i {
+  background: var(--a2);
+}
+.pr-campagne .ld-lista u {
+  background: color-mix(in srgb, var(--a) 12%, #fff);
+  color: var(--a);
+  font-variant-numeric: tabular-nums;
+}
+.pr-campagne .ld-lista s {
+  grid-column: 1 / -1;
+  height: 0.32em;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(18, 16, 19, 0.08);
+}
+.pr-campagne .ld-lista s b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--a) 45%, #fff), var(--a));
+  transform-origin: left;
+  transition: transform 0.9s var(--molle);
+}
+
+/* ---------------------------------------------------------------- i numeri che girano, come un contatore */
+/* Ogni cifra è una colonna con i numeri da 0 a 9 ripetuti: all'apertura (classe .partiti, messa da schede.js)
+   scorre veloce e si ferma sulla cifra giusta, una dopo l'altra. Richiesta dell'utente: i numeri devono
+   muoversi molto, girare, sembrare importanti. */
+.giri {
+  display: inline-flex;
+  line-height: 1;
+}
+.rl {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+.rl-n {
+  display: block;
+  transition: transform 2.4s cubic-bezier(0.12, 0.86, 0.14, 1);
+  transition-delay: calc(0.25s + var(--k) * 0.14s);
+  will-change: transform;
+}
+.rl-n span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.partiti .rl-n {
+  transform: translateY(calc((30 + var(--d)) * -1em));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .sk * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

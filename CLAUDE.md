@@ -228,34 +228,29 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
 - Pagine dentro il riquadro, sopra la stanza, con indirizzo proprio:
   `/progetti/<id>/` e `/chi-siamo/` (testi in `src/reddoak.js`). Salgono dal
   basso; «Torna nella hall» le chiude.
-- Scheda di un progetto: FATTA COME «CHI SIAMO» (idea dell'utente del
-  30/11/2026: «riusciamo a fare le schede di ogni singolo progetto come il chi
-  siamo?»). Una pagina che scorre, con gli STESSI COLORI di «Chi siamo» per
-  tutti i progetti (rosso Reddoak, bianco, nero, crema: «intendevo anche i
-  colori»; la prima prova, ogni scheda nel colore del suo progetto, non era
-  quello che voleva). Il colore del progetto (`accento` in
-  `src/schede-dati.js`) resta solo nelle cose sue: l'elemento animato e
-  l'etichetta «Il progetto». Stesse classi di «Chi siamo» in `src/style.css`
-  (`.foglio`, `.titolone`, `.sommario`, `.cifre`, `.scorre`, `.chiaro-fascia`,
-  `.storia`, `.valori`, `.saluto`); `src/schede.js` la costruisce,
-  `src/schede.css` ha solo quello che le schede hanno di proprio. In ordine:
-  1. apertura: etichetta, logo in bianco, titolone (la parte in evidenza è
-     nera), una frase (`intro`), pulsanti bianchi;
-  2. i numeri grandi in colonna, che GIRANO come un contatore all'apertura e
-     al passaggio del mouse (`numero()`, classe `.partiti`): l'utente li vuole
-     in movimento, «che sembrino importanti». Relatia, che non ha numeri, ha
-     qui i suoi punti di forza (`forza`);
-  3. la scritta nera gigante che scorre (frase del progetto e nome);
-  4. fascia crema: a sinistra un riquadro nel colore del progetto con
-     l'elemento animato (`PRIMO_PIANO` e `VIVI`: il quiz vero/falso per Quiz
-     Patente, le liste «in diretta» per gli altri). Le SCHERMATE DEI SITI NON
-     CI SONO PIÙ: l'utente le ha fatte togliere il 30/11/2026 («togliamo i
-     siti… le schermate dico»), dopo aver già detto che il sito che scorreva
-     non gli piaceva più;
-     a destra il TESTO COMPLETO (`desc`); sotto, tre schede storte con il nastro
-     adesivo (`punti`: riassunti miei, l'utente deve rivederli), bianca, rossa
-     e nera come in «Chi siamo»;
-  5. saluto finale: invito, pulsanti e «Prossimo progetto» con il nome gigante.
+- Scheda di un progetto: IN «STILE APPLE» (idea dell'utente del 30/11/2026:
+  «se le schede le facessimo fighe in stile Apple?» … «okai lo facciamo stile
+  figo?»). PER ORA SOLO SU QUESTO MAC: non è online né su GitHub, l'utente non
+  l'ha ancora vista né approvata. `src/schede.js` la costruisce, `src/schede.css`
+  la veste (classi `.ap-…`), `src/schede-dati.js` ha testi e colori. Pagina che
+  scorre, sobria: nero, grigio chiarissimo e bianco, poche parole grandissime
+  al centro (peso 600, minuscolo), tanto vuoto, e il colore del progetto solo
+  come sfumatura nelle parole in evidenza e come alone. Le cose compaiono
+  mentre si scende; niente si muove da solo tranne l'elemento animato. In ordine:
+  1. apertura nera: nome del progetto, titolo enorme, una frase (`intro`), pulsanti;
+  2. «il prodotto»: l'elemento animato (`PRIMO_PIANO` e `VIVI`: il quiz
+     vero/falso per Quiz Patente, le liste «in diretta» per gli altri), grande,
+     con un alone del colore del progetto;
+  3. fascia grigio chiaro «Cosa fa, in breve.» con riquadri bianchi dagli angoli
+     tondi: il TESTO COMPLETO (`desc`), il logo, i tre punti (`punti`: riassunti
+     miei, l'utente deve rivederli);
+  4. fascia nera «I numeri parlano.»: numeri giganti con la sfumatura, che
+     GIRANO come un contatore quando ci si arriva e al passaggio del mouse
+     (`numero()`, classe `.partiti`). Relatia, senza numeri, ha le parole `forza`;
+  5. chiusura chiara: invito, pulsanti e un riquadro nero con il progetto successivo.
+  NIENTE SCHERMATE DEI SITI nelle schede: l'utente le ha fatte togliere il
+  30/11/2026 («togliamo i siti… le schermate dico»). Restano solo
+  nell'immagine di condivisione dei link (`og-<id>.jpg`).
   Non togliere contenuti dalle schede senza chiederglielo: quando ho accorciato
   i testi a una frase li ha rivoluti («cancellavi informazioni che servivano»).
   Per meravigliä il primo numero è «12 mila attività seguite».
@@ -263,16 +258,18 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   bocciato («non c'entra niente»), resta solo nella ghianda.
   Versioni di prima, in ordine: pagine a tinta piatta con l'arancione di Quiz
   Patente (odiato: ora il suo colore è il blu dell'app), fondo neutro con il
-  rosso Reddoak uguale per tutti («li voglio con i colori del singolo
-  progetto»), disegni in ASCII art, la copia delle schede del sito Reddoak 2,
-  le scenette a forme piatte («troppo bambineschi»), il telefono davanti al
+  rosso Reddoak, disegni in ASCII art, la copia delle schede del sito Reddoak
+  2, le scenette a forme piatte («troppo bambineschi»), il telefono davanti al
   sito, le card con una foto presa dal sito, la pagina bianca che scorre a
-  sezioni, la scheda con vetrina 3D, e la scheda «a riquadri» su una schermata
-  sola (gli era piaciuta, poi ha avuto l'idea di «Chi siamo»). Le ultime tre
-  sono in `src/vecchie/`.
-  Le immagini le rifà `node blender/cattura_vetrine.mjs`. «Prossimo progetto» è
-  anche nella barra rossa in basso a sinistra mentre una scheda è aperta;
-  scorrendo una pagina il logo Reddoak in alto si nasconde.
+  sezioni, la scheda con vetrina 3D, la scheda «a riquadri» su una schermata
+  sola, e la scheda fatta come «Chi siamo» (prima nel colore del progetto, poi
+  con i colori di «Chi siamo»: è quella che il 30/11 è ONLINE). Le ultime
+  quattro sono in `src/vecchie/`.
+  «Prossimo progetto» è anche nella barra rossa in basso a sinistra mentre una
+  scheda è aperta; scorrendo una pagina il logo Reddoak in alto si nasconde.
+  Per controllare le schede quando il pannello del browser è nascosto (le foto
+  dello schermo restano ferme): fotografarle con Chrome senza finestra
+  (`playwright-core`, `chromium.launch({ channel: "chrome" })`) su localhost:3130.
 - Menu: due gruppi affiancati, «I progetti» e «Reddoak» (Chi siamo, Contatti),
   divisi da un filo. La voce «La hall» è stata tolta su richiesta.
 - «Chi siamo»: come le sezioni del primo sito Reddoak che piacciono all'utente:
