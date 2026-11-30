@@ -187,11 +187,12 @@ address {
   align-items: center;
   overflow: hidden;
   color: #fff;
-  /* stesso carattere dei titoloni di «Chi siamo»: pesante, stretto, non tutto maiuscolo */
+  /* stesso carattere dei titoloni, TUTTO MAIUSCOLO (richiesta dell'utente del 30/11) come i titoli dei pannelli */
   font-family: var(--titoli);
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 900;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
 }
@@ -1108,7 +1109,7 @@ address {
     --raggio: 22px;
   }
   .nastro {
-    font-size: 15px;
+    font-size: 14px;
   }
   .logo {
     top: 12px;

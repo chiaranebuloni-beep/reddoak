@@ -15,3 +15,6 @@ blender/textures/_*.png
 # il modello 3D della stanza (70 MB) e il suo cielo: servivano al vecchio «3D dal vivo», il sito non li usa più
 public/stanza/stanza.glb
 public/stanza/cielo.jpg
+
+# bozze di ambientazioni alternative: solo in locale
+public/prove/

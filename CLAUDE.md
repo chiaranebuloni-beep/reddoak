@@ -203,6 +203,15 @@ reddoak.com, cambiare la visibilità del progetto su GitHub o altre operazioni s
   `public/stanza/stanza.glb`.
 - Testi di «Chi siamo» ancora provvisori: l'utente deve mandare quelli definitivi.
 
+## Altre ambientazioni: NO, resta la hall (30/11/2026)
+
+L'utente si era chiesto se la hall con i LED fosse l'ambientazione giusta (Engine ha la stazione di benzina perché
+il suo prodotto è una latta) e aveva chiesto tre bozze in locale: B hall attorno alle querce, C grande serra,
+D galleria con archi di pietra. Viste le prime, ha deciso: «no lascia quella di adesso». La hall con i cinque
+schermi LED è confermata: non riproporre altre ambientazioni. Pulsanti e foto delle bozze sono stati tolti dal
+sito; resta solo lo script che le faceva, `blender/prove/bozze_ambientazioni.py` (parte da `stanza.blend` senza
+salvarlo, scrive in `public/prove/<lettera>/`, cartella fuori da Vercel e da GitHub), nel caso cambi idea.
+
 ## Sito
 
 Vite + three.js senza framework: `index.html`, `src/main.js`, `src/style.css`,
@@ -342,8 +351,8 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   ogni puntino in un carattere. Bocciate prima la ghianda dorata ferma e poi
   quella a colori che ruotava.
 - Bollini «VAI!»: il nome del progetto che gira attorno è in minuscolo.
-- Nastro in alto: stesso carattere dei titoloni (peso 900, stretto), non tutto
-  maiuscolo.
+- Nastro in alto: stesso carattere dei titoloni (peso 900), TUTTO MAIUSCOLO
+  (richiesta dell'utente del 30/11: «fammelo maiuscolo»).
 - Il CSS è collegato da `index.html` (non importato dal JS), così la schermata
   di caricamento è già disegnata al primo istante.
 - Titoloni: carattere scelto con `--titoli` in `src/style.css`. Ora è Geist 900;
