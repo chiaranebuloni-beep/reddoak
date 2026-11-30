@@ -12,8 +12,13 @@
   font-style: normal; /* MAI il corsivo: la parte in evidenza cambia solo colore */
   color: var(--inchiostro);
 }
-.sk-cuore {
-  display: inline-block;
+/* il cuore di «We ♥ local shopping»: resta in riga con le parole (la regola di «Chi siamo» per le righe del
+   titolone, `.titolone span`, lo manderebbe a capo da solo) */
+.titolone .sk-cuore {
+  display: inline;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
   color: var(--inchiostro);
 }
 
