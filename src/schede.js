@@ -1,14 +1,12 @@
-// Le schede dei progetti (si aprono con «VAI!»), in «stile Apple» (idea dell'utente del 30/11/2026): una pagina
-// che scorre, sobria, con poche parole grandissime al centro, tanto vuoto, un solo colore d'accento (quello del
-// progetto, usato come sfumatura nelle parole in evidenza) e le cose che compaiono mentre si scende.
-//   1. apertura nera: nome del progetto, titolo enorme al centro, una frase, due pulsanti
-//   2. «il prodotto»: l'elemento animato (il quiz vero/falso, le liste «in diretta») grande, con un alone di colore
-//   3. fascia grigio chiaro con riquadri bianchi dagli angoli tondi: il testo completo, il logo, i tre punti
-//   4. fascia nera con i numeri giganti, che girano come un contatore quando ci si arriva
-//   5. chiusura: invito, pulsanti e il progetto successivo
-// Niente schermate dei siti (l'utente le ha fatte togliere), niente che si muove da solo tranne l'elemento animato.
-// Testi e colori sono in src/schede-dati.js, lo stile in src/schede.css. Le versioni di prima (come «Chi siamo»,
-// a riquadri, vetrina 3D…) sono in src/vecchie/.
+// Le schede dei progetti (si aprono con «VAI!»): un PANNELLO SOPRA LA HALL, come le schede di engine.land.
+// Scelte dell'utente del 30/11/2026, che vuole coerenza con il resto del sito: la stanza resta visibile dietro,
+// velata; il pannello è un po' storto, ha la X per chiuderlo e ha lo STESSO COLORE dello schermo LED di quel
+// progetto nella hall (src/progetti.js), con le scritte nel carattere dei titoli del sito e una banda nera con il
+// nome ripetuto, come quelle sugli schermi. Dentro: logo, titolo, una frase, l'elemento animato (il quiz
+// vero/falso, le liste «in diretta»), i tre punti «cosa fa», i numeri che girano, i pulsanti.
+// Il testo lungo del progetto e le schermate dei siti NON ci sono: l'utente li ha tolti.
+// Testi in src/schede-dati.js, stile in src/schede.css; come si apre e si chiude è in src/main.js (apriPagina).
+// Le versioni di prima (stile Apple, come «Chi siamo», a riquadri…) sono in src/vecchie/.
 import { progetti } from "./progetti.js";
 import { schede } from "./schede-dati.js";
 
@@ -141,62 +139,49 @@ export function htmlScheda(id) {
   const p = progetti[id];
   const s = schede[id];
   if (!p || !s) return null;
-  const dopo = prossimoProgetto(id);
+  const chiaro = p.inchiostro.toLowerCase() === "#ffffff"; // scritte bianche (quasi tutti) o scure (Quiz Patente, sull'arancione)
+  // la parte in evidenza del titolo: nera sui colori vivaci, bianca se le scritte sono scure; sui colori molto
+  // scuri (il viola di Relatia) il nero non si leggerebbe, e allora è una tinta chiara dello stesso colore
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(p.colore.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const scuro = 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.12;
+  const evidenza = !chiaro ? "#ffffff" : scuro ? `color-mix(in srgb, ${p.colore} 38%, #fff)` : "#14110f";
   const claim = s.claim
-    .map((c) => (c === "br" ? "<br />" : c === "heart" ? '<span class="ap-cuore">♥</span>' : c.em ? `<em>${pulito(c.em)}</em>` : pulito(c)))
+    .map((c) => (c === "br" ? "<br />" : c === "heart" ? '<span class="pn-cuore">♥</span>' : c.em ? `<em>${pulito(c.em)}</em>` : pulito(c)))
     .join("");
   const logo = s.logo.scritta
-    ? `<div class="ap-logo con-scritta"><img src="${s.logo.src}" alt="" /><span>${pulito(s.logo.scritta.join(" "))}</span></div>`
-    : `<div class="ap-logo"><img src="${s.logo.src}" alt="${pulito(p.nome)}" /></div>`;
-  const pulsanti = s.bottoni
-    .map((b, i) => `<a class="ap-bottone${i ? " vuoto" : ""}" href="${pulito(b.url)}" target="_blank" rel="noopener noreferrer">${pulito(b.testo)}<span aria-hidden="true"> ↗</span></a>`)
-    .join("");
-  const numeri = s.stats
-    ? `<ul class="ap-numeri">${s.stats.map((st, i) => `<li class="ap-entra" style="--k:${i}"><p>${numero(st)}</p><span>${pulito(st.label)}</span></li>`).join("")}</ul>`
-    : // chi non ha numeri (Relatia) mette qui i suoi punti di forza, come frasi grandi
-      `<ul class="ap-forza">${s.forza.map((f, i) => `<li class="ap-entra" style="--k:${i}">${pulito(f)}</li>`).join("")}</ul>`;
+    ? `<div class="pn-logo con-scritta"><img src="${s.logo.src}" alt="" /><span>${pulito(s.logo.scritta.join(" "))}</span></div>`
+    : `<div class="pn-logo"><img src="${s.logo.src}" alt="${pulito(p.nome)}" /></div>`;
+  const banda = `${pulito(p.nome.toUpperCase())} <i>✺</i> `.repeat(14);
   return {
     titolo: p.nome,
-    colore: "#000000",
-    inchiostro: "#ffffff",
+    colore: p.colore,
+    inchiostro: p.inchiostro,
     html: `
-      <article class="ap sk" data-id="${id}" style="--a:${s.accento};--a2:${s.secondo}">
-        <header class="ap-apre">
-          <p class="ap-nome">${pulito(p.nome)}</p>
-          <h1 class="ap-titolo">${claim}</h1>
-          <p class="ap-frase">${pulito(s.intro)}</p>
-          <p class="ap-azioni">${pulsanti}</p>
-        </header>
-
-        <section class="ap-prodotto">
-          <div class="ap-davanti ap-entra" aria-hidden="true">${PRIMO_PIANO[id]?.() ?? ""}</div>
-          <p class="ap-didascalia ap-entra">${pulito(s.tag)}</p>
-        </section>
-
-        <section class="ap-chiaro">
-          <h2 class="ap-sezione ap-entra">Cosa fa, <em>in breve.</em></h2>
-          <div class="ap-griglia">
-            <div class="ap-t ap-progetto ap-entra">
-              <p class="ap-etichetta">Il progetto</p>
-              <h3>${pulito(p.frase)}</h3>
-              <p>${pulito(s.desc)}</p>
-            </div>
-            <div class="ap-t ap-marchio ap-entra" style="--k:1">${logo}</div>
-            ${s.punti.map(([t, d], i) => `<div class="ap-t ap-punto ap-entra" style="--k:${i}"><p class="ap-etichetta">0${i + 1}</p><h3>${pulito(t)}</h3><p>${pulito(d)}</p></div>`).join("")}
-          </div>
-        </section>
-
-        <section class="ap-scuro">
-          <h2 class="ap-sezione ap-entra">${s.stats ? "I numeri <em>parlano.</em>" : "In quattro <em>parole.</em>"}</h2>
-          ${numeri}
-        </section>
-
-        <footer class="ap-chiude">
-          <h2 class="ap-sezione grande ap-entra">${s.foto?.app ? "Provala <em>sul tuo telefono.</em>" : "Guardalo <em>dal vivo.</em>"}</h2>
-          <p class="ap-azioni ap-entra">${pulsanti}</p>
-          <a class="ap-prossimo ap-entra" href="/progetti/${dopo}/"><span>Prossimo progetto</span><b>${pulito(progetti[dopo].nome)}</b><i aria-hidden="true">→</i></a>
-          <p class="ap-legale"><span>Un progetto Reddoak</span><a href="/chi-siamo/">Chi siamo</a></p>
-        </footer>
+      <article class="pn sk" data-id="${id}" style="--a:${chiaro ? p.colore : p.inchiostro};--a2:${s.secondo};--evidenza:${evidenza}">
+        <a class="pn-chiudi" href="/" aria-label="Chiudi e torna nella hall"><span aria-hidden="true">×</span></a>
+        <div class="pn-corpo">
+        <div class="pn-banda" aria-hidden="true"><span>${banda}</span></div>
+        <div class="pn-sinistra">
+          ${logo}
+          <div class="pn-davanti" aria-hidden="true">${PRIMO_PIANO[id]?.() ?? ""}</div>
+        </div>
+        <div class="pn-destra">
+          <p class="pn-categoria">${pulito(p.categoria)}</p>
+          <h1 class="pn-titolo">${claim}</h1>
+          <p class="pn-frase">${pulito(s.intro)}</p>
+          <h2 class="pn-etichetta">Cosa fa</h2>
+          <ul class="pn-punti">${s.punti.map(([t, d]) => `<li><b>${pulito(t)}</b><span>${pulito(d)}</span></li>`).join("")}</ul>
+          ${
+            s.stats
+              ? `<h2 class="pn-etichetta">I numeri</h2>
+          <ul class="pn-numeri">${s.stats.map((st) => `<li><p>${numero(st)}</p><span>${pulito(st.label)}</span></li>`).join("")}</ul>`
+              : ""
+          }
+          <p class="pn-azioni">${s.bottoni
+            .map((b, i) => `<a class="pn-bottone${i ? " vuoto" : ""}" href="${pulito(b.url)}" target="_blank" rel="noopener noreferrer">${pulito(b.testo)} <span aria-hidden="true">↗</span></a>`)
+            .join("")}</p>
+        </div>
+        </div>
       </article>`,
   };
 }
@@ -276,22 +261,10 @@ export function avviaScheda(radice) {
   if (!schede[radice.dataset.id]) return;
   const primo = radice.querySelector(".vt-primo");
   if (primo) VIVI[radice.dataset.id]?.(primo);
-  // ogni pezzo compare (una volta sola) quando ci si arriva scorrendo; i numeri partono a girare in quel momento
-  const guardia = new IntersectionObserver(
-    (voci) => {
-      for (const v of voci) {
-        if (!v.isIntersecting) continue;
-        v.target.classList.add("visto");
-        v.target.closest(".ap-numeri")?.classList.add("partiti");
-        guardia.unobserve(v.target);
-      }
-    },
-    { root: radice.parentElement, rootMargin: "0px 0px -6% 0px", threshold: 0.1 },
-  );
-  radice.querySelectorAll(".ap-entra").forEach((el) => guardia.observe(el));
+  // i numeri partono a girare appena il pannello è comparso, e rigirano quando ci si passa sopra con il mouse
+  setTimeout(() => radice.classList.add("partiti"), 450);
   if (fermo()) return;
-  // i numeri rigirano quando ci si passa sopra con il mouse
-  radice.querySelectorAll(".ap-numeri li").forEach((zona) =>
+  radice.querySelectorAll(".pn-numeri li").forEach((zona) =>
     zona.addEventListener("pointerenter", (e) => {
       if (e.pointerType !== "mouse") return;
       const colonne = [...zona.querySelectorAll(".rl-n")];

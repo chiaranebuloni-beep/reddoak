@@ -1,428 +1,318 @@
-/* Le schede dei progetti in «stile Apple» (vedi src/schede.js): pagina sobria, poche parole grandissime al
-   centro, tanto vuoto, nero / grigio chiarissimo / bianco e un solo colore d'accento, quello del progetto (--a,
-   messo da schede.js), usato come sfumatura nelle parole in evidenza. Tutto vale solo dentro .ap.
-   Le versioni di prima sono in src/vecchie/. */
+/* Le schede dei progetti: un pannello sopra la hall, come le schede di engine.land (vedi src/schede.js).
+   Il pannello è l'elemento #pagina con la classe .pannello (la mette apriPagina in main.js): sta al centro del
+   riquadro, un po' storto, nel colore dello schermo LED del progetto (--c) con le scritte nel suo inchiostro (--i);
+   dietro, la stanza resta visibile sotto un velo (#velo). Carattere, bande e pulsanti sono quelli del resto del
+   sito: l'utente vuole che scheda e hall sembrino la stessa cosa. Le versioni di prima sono in src/vecchie/. */
+.velo {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  /* la stanza si tinge del colore del progetto, scurito */
+  background: color-mix(in srgb, color-mix(in srgb, var(--c, #14110f) 45%, #0c0a09) 68%, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  cursor: pointer;
+}
+.con-pannello .velo {
+  opacity: 1;
+}
+.con-pannello .freccia,
+.con-pannello .indietro {
+  display: none; /* per chiudere c'è la X sul pannello (e il clic sul velo, e il tasto Esc) */
+}
+.pagina.pannello {
+  inset: 0;
+  width: min(1080px, calc(100% - 56px));
+  height: fit-content;
+  max-height: calc(100% - 76px);
+  margin: auto;
+  border-radius: clamp(20px, 2.4vw, 34px);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: rotate(-6deg) scale(0.86) translateY(30px);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.45, 0.5, 1),
+    opacity 0.25s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--i, #fff) transparent;
+}
+.pagina.pannello.aperta {
+  opacity: 1;
+  transform: rotate(-1.3deg);
+}
+
 .sk {
   --molle: cubic-bezier(0.3, 1.5, 0.5, 1);
   --tenue: rgba(18, 16, 19, 0.6);
   --filo: rgba(18, 16, 19, 0.12);
 }
-.ap {
-  --nero: #000;
-  --carbone: #1d1d1f;
-  --grigio: #86868b;
-  --chiarissimo: #f5f5f7;
-  --bordo: clamp(20px, 5vw, 80px);
-  --stacco: clamp(72px, 10vw, 160px);
-  /* la sfumatura delle parole in evidenza: il colore del progetto, schiarito perché si legga sul nero */
-  --sfumatura: linear-gradient(100deg, color-mix(in srgb, var(--a) 78%, #fff), color-mix(in srgb, var(--a) 28%, #fff));
-  --sfumatura-scura: linear-gradient(100deg, var(--a), color-mix(in srgb, var(--a) 62%, #000));
-  background: var(--nero);
-  color: #f5f5f7;
-  text-align: center;
-  letter-spacing: -0.012em;
-}
-.ap em {
-  font-style: normal; /* MAI il corsivo: la parte in evidenza prende la sfumatura del colore del progetto */
-  background: var(--sfumatura);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* ogni pezzo compare una volta sola, quando ci si arriva (lo accende avviaScheda in schede.js) */
-.ap-entra {
-  opacity: 0;
-  transform: translateY(34px) scale(0.985);
-  transition:
-    opacity 0.8s ease,
-    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(var(--k, 0) * 90ms);
-}
-.ap-entra.visto {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------------------------------------------------------------- 1. apertura */
-.ap-apre {
-  display: grid;
-  justify-items: center;
-  padding: clamp(120px, 15vh, 190px) var(--bordo) clamp(36px, 6vw, 72px);
-}
-.ap-apre > * {
-  animation: ap-sale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.ap-apre > :nth-child(2) { animation-delay: 0.08s; }
-.ap-apre > :nth-child(3) { animation-delay: 0.16s; }
-.ap-apre > :nth-child(4) { animation-delay: 0.24s; }
-@keyframes ap-sale {
-  from { opacity: 0; transform: translateY(30px); }
-}
-.ap-nome {
-  margin: 0 0 clamp(10px, 1.4vw, 18px);
-  font-size: clamp(19px, 2vw, 28px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  background: var(--sfumatura);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.ap-titolo {
-  max-width: 13ch;
-  margin: 0;
-  font-size: clamp(46px, 9.2vw, 148px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-  text-wrap: balance;
-}
-.ap-cuore {
-  background: var(--sfumatura);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.ap-frase {
-  max-width: 30ch;
-  margin: clamp(18px, 2.4vw, 34px) 0 0;
-  font-size: clamp(19px, 2.2vw, 30px);
-  font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: var(--grigio);
-  text-wrap: balance;
-}
-.ap-azioni {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: clamp(24px, 3vw, 40px) 0 0;
-}
-.ap-bottone {
-  display: inline-block;
-  padding: 13px 24px;
-  border-radius: 999px;
-  background: #f5f5f7;
-  color: #000;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  transition:
-    transform 0.3s var(--molle),
-    background 0.25s;
-}
-.ap-bottone.vuoto {
-  background: none;
-  color: #f5f5f7;
-  box-shadow: inset 0 0 0 1.5px rgba(245, 245, 247, 0.55);
-}
-.ap-bottone:hover {
-  transform: scale(1.04);
-}
-
-/* ---------------------------------------------------------------- 2. il prodotto */
-.ap-prodotto {
-  display: grid;
-  justify-items: center;
-  padding: clamp(20px, 4vw, 60px) var(--bordo) var(--stacco);
-}
-.ap-davanti {
+.pn {
   position: relative;
-  isolation: isolate; /* l'alone resta dietro all'elemento ma davanti al fondo nero */
-  width: min(100%, 470px);
-  font-size: clamp(11.5px, 3.4vw, 17px);
-  color: var(--carbone);
-  text-align: left;
+  color: var(--i, #fff);
 }
-/* l'alone di colore dietro, come la luce dietro ai prodotti */
-.ap-davanti::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -14% -22%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 70%, transparent), transparent);
-  filter: blur(40px);
-  opacity: 0.85;
-}
-.ap-davanti .vt-primo {
-  border-radius: 1.6em;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.5),
-    0 40px 90px -30px #000;
-}
-.ap-didascalia {
-  margin: clamp(26px, 3.4vw, 44px) 0 0;
-  font-size: clamp(14px, 1.3vw, 17px);
-  font-weight: 500;
-  color: var(--grigio);
-}
-
-/* ---------------------------------------------------------------- 3. i riquadri */
-.ap-chiaro {
-  padding: var(--stacco) var(--bordo);
-  background: var(--chiarissimo);
-  color: var(--carbone);
-}
-.ap-chiaro em,
-.ap-chiude em {
-  background-image: var(--sfumatura-scura);
-}
-.ap-sezione {
-  margin: 0 auto clamp(28px, 4vw, 56px);
-  font-size: clamp(34px, 5.4vw, 80px);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-.ap-griglia {
+.pn-corpo {
+  --dentro: clamp(24px, 2.8vw, 40px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 20px);
-  max-width: 1280px;
-  margin: 0 auto;
-  text-align: left;
+  grid-template-columns: auto minmax(0, 0.74fr) minmax(0, 1.26fr);
+  column-gap: clamp(22px, 3.2vw, 48px);
 }
-.ap-t {
-  display: flex;
-  flex-direction: column;
+.pn em {
+  font-style: normal; /* MAI il corsivo: la parte in evidenza cambia solo colore */
+  color: var(--evidenza);
+}
+.pn-cuore {
+  color: var(--evidenza);
+}
+/* la X per chiudere, in alto a destra, sempre in vista anche scorrendo */
+.pn-chiudi {
+  position: sticky;
+  z-index: 5;
+  top: 14px;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 14px 14px -60px 0; /* non occupa posto: il contenuto parte dall'alto */
+  border-radius: 50%;
+  background: var(--i, #fff);
+  color: var(--c);
+  font-family: var(--titoli);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s var(--molle);
+}
+.pn-chiudi:hover {
+  transform: scale(1.12) rotate(90deg);
+}
+/* la banda nera con il nome ripetuto, come quelle sugli schermi LED: corre lungo il bordo sinistro */
+.pn-banda {
+  position: relative;
+  width: clamp(30px, 3.2vw, 44px);
+  overflow: hidden;
+  background: #14110f;
+  color: #fff;
+}
+.pn-banda span {
+  /* fuori dal flusso: la scritta è lunghissima e non deve allungare il pannello */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: 14px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--titoli);
+  font-size: clamp(13px, 1.4vw, 18px);
+  font-weight: 900;
+  line-height: clamp(30px, 3.2vw, 44px);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.pn-banda i {
+  font-style: normal;
+}
+.pn-sinistra,
+.pn-destra {
   min-width: 0;
-  padding: clamp(24px, 2.8vw, 44px);
-  border-radius: clamp(20px, 2.2vw, 32px);
-  background: #fff;
+  padding-block: var(--dentro);
 }
-.ap-etichetta {
-  margin: 0 0 clamp(14px, 1.6vw, 22px);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--grigio);
+.pn-destra {
+  padding-right: clamp(24px, 3.6vw, 56px);
+  padding-bottom: calc(var(--dentro) + 6px);
 }
-.ap-t h3 {
-  margin: 0;
-  font-size: clamp(24px, 2.6vw, 38px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+/* a sinistra: il logo del progetto e l'elemento animato */
+.pn-sinistra {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 30px);
+  align-self: center;
 }
-.ap-t h3 + p {
-  margin: clamp(10px, 1.2vw, 16px) 0 0;
-  font-size: clamp(16px, 1.3vw, 19px);
-  font-weight: 500;
-  line-height: 1.42;
-  color: #6e6e73;
-}
-.ap-progetto {
-  grid-column: span 2;
-}
-.ap-progetto h3 {
-  font-size: clamp(28px, 3.4vw, 52px);
-  background: var(--sfumatura-scura);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.ap-progetto h3 + p {
-  max-width: 52ch;
-  font-size: clamp(17px, 1.6vw, 23px);
-}
-/* il riquadro con il logo del progetto */
-.ap-marchio {
-  align-items: center;
-  justify-content: center;
-  min-height: clamp(150px, 16vw, 240px);
-}
-.ap-logo img {
+.pn-logo img {
   display: block;
-  width: auto;
-  height: clamp(40px, 4.4vw, 64px);
+  height: clamp(30px, 3.2vw, 46px);
   max-width: 100%;
   object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1); /* in bianco, come sullo schermo */
 }
-.ap-logo.con-scritta {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  font-size: clamp(17px, 1.6vw, 22px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-align: center;
+.pn-logo.con-scritta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--titoli);
+  font-size: clamp(18px, 1.9vw, 26px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
 }
-.ap-logo.con-scritta img {
-  height: clamp(72px, 7vw, 104px);
-  border-radius: 23%;
+.pn-logo.con-scritta img {
+  height: clamp(42px, 4vw, 58px);
+  border-radius: 24%;
+  filter: none; /* l'icona dell'app resta a colori */
 }
-.ap-punto .ap-etichetta {
-  color: var(--a);
+.pn-davanti {
+  font-size: clamp(10px, 1.02vw, 13.5px);
+  color: #14110f;
 }
-
-/* ---------------------------------------------------------------- 4. i numeri */
-.ap-scuro {
-  padding: var(--stacco) var(--bordo);
+.pn-davanti .vt-primo {
+  transform: rotate(1.6deg);
+  box-shadow: 0 26px 44px -22px rgba(0, 0, 0, 0.6);
 }
-.ap-numeri,
-.ap-forza {
-  margin: 0 auto;
+/* a destra: le scritte, con il carattere dei titoli del sito */
+.pn-categoria {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.pn-titolo {
+  margin: 0;
+  padding-right: 34px;
+  font-family: var(--titoli);
+  font-size: clamp(27px, 3.3vw, 48px);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.pn-frase {
+  max-width: 44ch;
+  margin: clamp(12px, 1.4vw, 18px) 0 0;
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.pn-etichetta {
+  margin: clamp(22px, 2.6vw, 34px) 0 10px;
+  font-family: var(--titoli);
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--evidenza);
+}
+.pn-punti,
+.pn-numeri {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.ap-numeri {
+.pn-punti {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: clamp(36px, 5vw, 72px) clamp(20px, 3vw, 48px);
-  max-width: 1280px;
+  gap: 8px;
+  font-size: clamp(15px, 1.25vw, 17.5px);
+  line-height: 1.38;
 }
-.ap-numeri p {
+.pn-punti b {
+  font-weight: 800;
+}
+.pn-punti b::after {
+  content: ". ";
+}
+.pn-numeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 14px 20px;
+}
+.pn-numeri li {
+  padding-top: 10px;
+  border-top: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+.pn-numeri p {
   display: flex;
   align-items: baseline;
-  justify-content: center;
-  gap: 0.12em;
+  gap: 5px;
   margin: 0;
-  font-size: clamp(54px, 8.4vw, 132px);
-  font-weight: 600;
+  font-family: var(--titoli);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 900;
   line-height: 1;
-  letter-spacing: -0.055em;
-  background: var(--sfumatura);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: -0.05em;
 }
-.ap-numeri b {
-  font-weight: 600;
-}
-.ap-numeri p > i {
+.pn-numeri p > i {
   font-style: normal;
-  font-size: 0.3em;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 0.34em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
-/* le colonne che girano tagliano ciò che esce: la sfumatura va messa su ogni cifra, non sul numero intero */
-.ap-numeri .giri span,
-.ap-numeri .giri {
-  font-variant-numeric: tabular-nums;
-}
-.ap-numeri .rl-n span {
-  background: var(--sfumatura);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.ap-numeri li > span {
+.pn-numeri li > span {
   display: block;
-  margin-top: clamp(10px, 1.2vw, 16px);
-  font-size: clamp(15px, 1.4vw, 19px);
-  font-weight: 500;
-  color: var(--grigio);
-}
-.ap-forza {
-  display: grid;
-  gap: 0.1em;
-  font-size: clamp(30px, 5.6vw, 84px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-}
-.ap-forza li:nth-child(even) {
-  color: var(--grigio);
-}
-
-/* ---------------------------------------------------------------- 5. chiusura */
-.ap-chiude {
-  padding: var(--stacco) var(--bordo) clamp(22px, 3vw, 40px);
-  background: var(--chiarissimo);
-  color: var(--carbone);
-}
-.ap-sezione.grande {
-  margin-bottom: 0;
-  font-size: clamp(42px, 8vw, 128px);
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-}
-.ap-chiude .ap-bottone {
-  background: var(--carbone);
-  color: #fff;
-}
-.ap-chiude .ap-bottone.vuoto {
-  background: none;
-  color: var(--carbone);
-  box-shadow: inset 0 0 0 1.5px rgba(29, 29, 31, 0.5);
-}
-/* il progetto successivo: un riquadro nero a tutta larghezza */
-.ap-prossimo {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  column-gap: 20px;
-  max-width: 1280px;
-  margin: var(--stacco) auto 0;
-  padding: clamp(26px, 3.4vw, 52px);
-  border-radius: clamp(20px, 2.2vw, 32px);
-  background: var(--nero);
-  color: #f5f5f7;
-  text-align: left;
-  text-decoration: none;
-}
-.ap-prossimo span {
-  grid-column: 1 / -1;
-  margin-bottom: clamp(12px, 1.6vw, 22px);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--grigio);
-}
-.ap-prossimo b,
-.ap-prossimo i {
-  font-style: normal;
-  font-size: clamp(34px, 6.6vw, 104px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  transition: transform 0.4s var(--molle);
-}
-.ap-prossimo:hover i {
-  transform: translateX(12px);
-}
-.ap-legale {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 1280px;
-  margin: clamp(22px, 3vw, 36px) auto 0;
+  margin-top: 6px;
   font-size: 13px;
-  font-weight: 500;
-  color: #6e6e73;
+  line-height: 1.25;
+  opacity: 0.9;
 }
-.ap-legale a {
-  color: inherit;
+.pn-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(22px, 2.6vw, 34px) 0 0;
+}
+.pn-bottone {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--i, #fff);
+  color: var(--c);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s var(--molle);
+}
+.pn-bottone.vuoto {
+  background: none;
+  color: var(--i, #fff);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.pn-bottone:hover {
+  transform: scale(1.05);
 }
 
-@media (max-width: 900px) {
-  .ap-griglia {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 820px) {
+  /* finestre strette e telefono: una colonna, con la banda nera in alto invece che di fianco */
+  .pagina.pannello {
+    width: calc(100% - 22px);
+    max-height: calc(100% - 96px);
+    margin-top: 72px;
+    margin-bottom: auto;
   }
-  .ap-progetto {
-    grid-column: 1 / -1;
+  .pn-corpo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+    padding-bottom: 26px;
   }
-  .ap-marchio {
-    grid-column: 1 / -1;
-    min-height: 0;
+  .pn-chiudi {
+    width: 40px;
+    height: 40px;
+    margin: 46px 12px -86px 0;
+    font-size: 26px;
   }
-  .ap-punto:last-child {
-    grid-column: 1 / -1;
+  .pn-banda {
+    width: auto;
+    height: 34px;
   }
-}
-@media (max-width: 560px) {
-  .ap-griglia {
-    grid-template-columns: 1fr;
+  .pn-banda span {
+    width: auto;
+    padding: 0 0 0 16px;
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 14px;
+    line-height: 34px;
   }
-  .ap-punto:last-child {
-    grid-column: auto;
+  .pn-sinistra,
+  .pn-destra {
+    padding: 0 20px;
   }
-  .ap-numeri {
-    grid-template-columns: 1fr 1fr;
+  .pn-davanti {
+    font-size: clamp(11px, 3.3vw, 14px);
+  }
+  .pn-titolo {
+    padding-right: 0;
   }
 }
 
@@ -681,12 +571,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sk,
-  .sk * {
+  .sk *,
+  .pagina.pannello,
+  .velo {
     animation: none !important;
     transition: none !important;
-  }
-  .ap-entra {
-    opacity: 1;
-    transform: none;
   }
 }

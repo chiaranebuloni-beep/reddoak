@@ -1,0 +1,692 @@
+/* Le schede dei progetti in «stile Apple» (vedi src/schede.js): pagina sobria, poche parole grandissime al
+   centro, tanto vuoto, nero / grigio chiarissimo / bianco e un solo colore d'accento, quello del progetto (--a,
+   messo da schede.js), usato come sfumatura nelle parole in evidenza. Tutto vale solo dentro .ap.
+   Le versioni di prima sono in src/vecchie/. */
+.sk {
+  --molle: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --tenue: rgba(18, 16, 19, 0.6);
+  --filo: rgba(18, 16, 19, 0.12);
+}
+.ap {
+  --nero: #000;
+  --carbone: #1d1d1f;
+  --grigio: #86868b;
+  --chiarissimo: #f5f5f7;
+  --bordo: clamp(20px, 5vw, 80px);
+  --stacco: clamp(72px, 10vw, 160px);
+  /* la sfumatura delle parole in evidenza: il colore del progetto, schiarito perché si legga sul nero */
+  --sfumatura: linear-gradient(100deg, color-mix(in srgb, var(--a) 78%, #fff), color-mix(in srgb, var(--a) 28%, #fff));
+  --sfumatura-scura: linear-gradient(100deg, var(--a), color-mix(in srgb, var(--a) 62%, #000));
+  background: var(--nero);
+  color: #f5f5f7;
+  text-align: center;
+  letter-spacing: -0.012em;
+}
+.ap em {
+  font-style: normal; /* MAI il corsivo: la parte in evidenza prende la sfumatura del colore del progetto */
+  background: var(--sfumatura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* ogni pezzo compare una volta sola, quando ci si arriva (lo accende avviaScheda in schede.js) */
+.ap-entra {
+  opacity: 0;
+  transform: translateY(34px) scale(0.985);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--k, 0) * 90ms);
+}
+.ap-entra.visto {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- 1. apertura */
+.ap-apre {
+  display: grid;
+  justify-items: center;
+  padding: clamp(120px, 15vh, 190px) var(--bordo) clamp(36px, 6vw, 72px);
+}
+.ap-apre > * {
+  animation: ap-sale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ap-apre > :nth-child(2) { animation-delay: 0.08s; }
+.ap-apre > :nth-child(3) { animation-delay: 0.16s; }
+.ap-apre > :nth-child(4) { animation-delay: 0.24s; }
+@keyframes ap-sale {
+  from { opacity: 0; transform: translateY(30px); }
+}
+.ap-nome {
+  margin: 0 0 clamp(10px, 1.4vw, 18px);
+  font-size: clamp(19px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: var(--sfumatura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ap-titolo {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(46px, 9.2vw, 148px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.ap-cuore {
+  background: var(--sfumatura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ap-frase {
+  max-width: 30ch;
+  margin: clamp(18px, 2.4vw, 34px) 0 0;
+  font-size: clamp(19px, 2.2vw, 30px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--grigio);
+  text-wrap: balance;
+}
+.ap-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: clamp(24px, 3vw, 40px) 0 0;
+}
+.ap-bottone {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: #f5f5f7;
+  color: #000;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--molle),
+    background 0.25s;
+}
+.ap-bottone.vuoto {
+  background: none;
+  color: #f5f5f7;
+  box-shadow: inset 0 0 0 1.5px rgba(245, 245, 247, 0.55);
+}
+.ap-bottone:hover {
+  transform: scale(1.04);
+}
+
+/* ---------------------------------------------------------------- 2. il prodotto */
+.ap-prodotto {
+  display: grid;
+  justify-items: center;
+  padding: clamp(20px, 4vw, 60px) var(--bordo) var(--stacco);
+}
+.ap-davanti {
+  position: relative;
+  isolation: isolate; /* l'alone resta dietro all'elemento ma davanti al fondo nero */
+  width: min(100%, 470px);
+  font-size: clamp(11.5px, 3.4vw, 17px);
+  color: var(--carbone);
+  text-align: left;
+}
+/* l'alone di colore dietro, come la luce dietro ai prodotti */
+.ap-davanti::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14% -22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 70%, transparent), transparent);
+  filter: blur(40px);
+  opacity: 0.85;
+}
+.ap-davanti .vt-primo {
+  border-radius: 1.6em;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 40px 90px -30px #000;
+}
+.ap-didascalia {
+  margin: clamp(26px, 3.4vw, 44px) 0 0;
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 500;
+  color: var(--grigio);
+}
+
+/* ---------------------------------------------------------------- 3. i riquadri */
+.ap-chiaro {
+  padding: var(--stacco) var(--bordo);
+  background: var(--chiarissimo);
+  color: var(--carbone);
+}
+.ap-chiaro em,
+.ap-chiude em {
+  background-image: var(--sfumatura-scura);
+}
+.ap-sezione {
+  margin: 0 auto clamp(28px, 4vw, 56px);
+  font-size: clamp(34px, 5.4vw, 80px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.ap-griglia {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: left;
+}
+.ap-t {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(24px, 2.8vw, 44px);
+  border-radius: clamp(20px, 2.2vw, 32px);
+  background: #fff;
+}
+.ap-etichetta {
+  margin: 0 0 clamp(14px, 1.6vw, 22px);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grigio);
+}
+.ap-t h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ap-t h3 + p {
+  margin: clamp(10px, 1.2vw, 16px) 0 0;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
+  line-height: 1.42;
+  color: #6e6e73;
+}
+.ap-progetto {
+  grid-column: span 2;
+}
+.ap-progetto h3 {
+  font-size: clamp(28px, 3.4vw, 52px);
+  background: var(--sfumatura-scura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ap-progetto h3 + p {
+  max-width: 52ch;
+  font-size: clamp(17px, 1.6vw, 23px);
+}
+/* il riquadro con il logo del progetto */
+.ap-marchio {
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(150px, 16vw, 240px);
+}
+.ap-logo img {
+  display: block;
+  width: auto;
+  height: clamp(40px, 4.4vw, 64px);
+  max-width: 100%;
+  object-fit: contain;
+}
+.ap-logo.con-scritta {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.ap-logo.con-scritta img {
+  height: clamp(72px, 7vw, 104px);
+  border-radius: 23%;
+}
+.ap-punto .ap-etichetta {
+  color: var(--a);
+}
+
+/* ---------------------------------------------------------------- 4. i numeri */
+.ap-scuro {
+  padding: var(--stacco) var(--bordo);
+}
+.ap-numeri,
+.ap-forza {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.ap-numeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: clamp(36px, 5vw, 72px) clamp(20px, 3vw, 48px);
+  max-width: 1280px;
+}
+.ap-numeri p {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.12em;
+  margin: 0;
+  font-size: clamp(54px, 8.4vw, 132px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  background: var(--sfumatura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ap-numeri b {
+  font-weight: 600;
+}
+.ap-numeri p > i {
+  font-style: normal;
+  font-size: 0.3em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+/* le colonne che girano tagliano ciò che esce: la sfumatura va messa su ogni cifra, non sul numero intero */
+.ap-numeri .giri span,
+.ap-numeri .giri {
+  font-variant-numeric: tabular-nums;
+}
+.ap-numeri .rl-n span {
+  background: var(--sfumatura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ap-numeri li > span {
+  display: block;
+  margin-top: clamp(10px, 1.2vw, 16px);
+  font-size: clamp(15px, 1.4vw, 19px);
+  font-weight: 500;
+  color: var(--grigio);
+}
+.ap-forza {
+  display: grid;
+  gap: 0.1em;
+  font-size: clamp(30px, 5.6vw, 84px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.ap-forza li:nth-child(even) {
+  color: var(--grigio);
+}
+
+/* ---------------------------------------------------------------- 5. chiusura */
+.ap-chiude {
+  padding: var(--stacco) var(--bordo) clamp(22px, 3vw, 40px);
+  background: var(--chiarissimo);
+  color: var(--carbone);
+}
+.ap-sezione.grande {
+  margin-bottom: 0;
+  font-size: clamp(42px, 8vw, 128px);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+.ap-chiude .ap-bottone {
+  background: var(--carbone);
+  color: #fff;
+}
+.ap-chiude .ap-bottone.vuoto {
+  background: none;
+  color: var(--carbone);
+  box-shadow: inset 0 0 0 1.5px rgba(29, 29, 31, 0.5);
+}
+/* il progetto successivo: un riquadro nero a tutta larghezza */
+.ap-prossimo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  column-gap: 20px;
+  max-width: 1280px;
+  margin: var(--stacco) auto 0;
+  padding: clamp(26px, 3.4vw, 52px);
+  border-radius: clamp(20px, 2.2vw, 32px);
+  background: var(--nero);
+  color: #f5f5f7;
+  text-align: left;
+  text-decoration: none;
+}
+.ap-prossimo span {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(12px, 1.6vw, 22px);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grigio);
+}
+.ap-prossimo b,
+.ap-prossimo i {
+  font-style: normal;
+  font-size: clamp(34px, 6.6vw, 104px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  transition: transform 0.4s var(--molle);
+}
+.ap-prossimo:hover i {
+  transform: translateX(12px);
+}
+.ap-legale {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1280px;
+  margin: clamp(22px, 3vw, 36px) auto 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6e6e73;
+}
+.ap-legale a {
+  color: inherit;
+}
+
+@media (max-width: 900px) {
+  .ap-griglia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ap-progetto {
+    grid-column: 1 / -1;
+  }
+  .ap-marchio {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+  .ap-punto:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .ap-griglia {
+    grid-template-columns: 1fr;
+  }
+  .ap-punto:last-child {
+    grid-column: auto;
+  }
+  .ap-numeri {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- l'elemento animato davanti al sito */
+/* un pezzo di interfaccia che racconta il progetto: il quiz vero/falso, le liste «in diretta» */
+.vt-primo {
+  position: relative;
+  padding: 1.1em;
+  border-radius: 1.5em;
+  background: #fff;
+  line-height: 1.3;
+  box-shadow:
+    0 0 0 1px rgba(18, 16, 19, 0.06),
+    0 40px 70px -30px rgba(18, 16, 19, 0.55),
+    0 70px 110px -50px color-mix(in srgb, var(--a) 70%, #000);
+}
+.vt-primo p,
+.vt-primo ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vt-primo .pr-riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  font-size: 0.92em;
+  color: var(--tenue);
+}
+.vt-primo .pr-riga b {
+  color: var(--inchiostro);
+}
+.vt-primo .pr-riga em {
+  padding: 0.25em 0.75em;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--a) 10%, #fff);
+  color: var(--a);
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Quiz Patente: la domanda */
+.pr-quiz .q-segnale {
+  display: block;
+  width: 42%;
+  margin: 1em auto 0.7em;
+  filter: drop-shadow(0 0.5em 0.6em rgba(18, 16, 19, 0.18));
+}
+.pr-quiz .q-testo {
+  min-height: 3.9em;
+  font-size: 1.04em;
+  font-weight: 500;
+  text-align: center;
+}
+.pr-quiz .q-segnale,
+.pr-quiz .q-testo {
+  transition: opacity 0.3s, transform 0.4s var(--molle);
+}
+.pr-quiz.cambia .q-segnale,
+.pr-quiz.cambia .q-testo {
+  opacity: 0;
+  transform: translateY(0.5em) scale(0.96);
+}
+.pr-quiz .q-risposte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+  margin-top: 0.7em;
+}
+.pr-quiz .q-risposte span {
+  padding: 0.7em 0;
+  border-radius: 0.9em;
+  background: color-mix(in srgb, var(--a) 9%, #fff);
+  color: var(--a);
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.35s, color 0.35s, transform 0.4s var(--molle);
+}
+.pr-quiz.risposta-vero .q-v,
+.pr-quiz.risposta-falso .q-f {
+  background: #1faa59;
+  color: #fff;
+  transform: scale(1.05);
+}
+.pr-quiz .q-punti {
+  display: flex;
+  gap: 0.35em;
+  margin-top: 0.9em;
+}
+.pr-quiz .q-punti i {
+  flex: 1;
+  height: 0.38em;
+  border-radius: 99px;
+  background: rgba(18, 16, 19, 0.1);
+  transition: background 0.4s;
+}
+.pr-quiz .q-punti i.ok {
+  background: #1faa59;
+}
+
+/* Relatia: i contatti in diretta */
+.pr-lead .ld-lista {
+  display: grid;
+  gap: 0.5em;
+  margin: 0.8em 0;
+}
+.pr-lead .ld-lista li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.55em 0.65em;
+  border-radius: 0.95em;
+  background: #f6f5f9;
+}
+.pr-lead .ld-lista li.mosso {
+  animation: ld-lampo 0.9s ease-out;
+}
+@keyframes ld-lampo {
+  0% { background: color-mix(in srgb, var(--a) 22%, #fff); transform: scale(1.03); }
+}
+.pr-lead .ld-lista i {
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  color: #fff;
+  font-style: normal;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.pr-lead .ld-lista span {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.86em;
+  color: var(--tenue);
+}
+.pr-lead .ld-lista span b {
+  font-size: 1.12em;
+  color: var(--inchiostro);
+}
+.pr-lead .ld-lista u {
+  white-space: nowrap;
+  padding: 0.28em 0.7em;
+  border-radius: 99px;
+  background: rgba(18, 16, 19, 0.07);
+  font-size: 0.82em;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.4s, color 0.4s;
+}
+.pr-lead li[data-fase="1"] u {
+  background: color-mix(in srgb, var(--a2) 16%, #fff);
+  color: var(--a2);
+}
+.pr-lead li[data-fase="2"] u {
+  background: var(--a);
+  color: #fff;
+}
+.pr-lead .ld-piede {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 0.75em;
+  border-top: 1px solid var(--filo);
+  color: var(--tenue);
+}
+.pr-lead .ld-piede b {
+  font-size: 1.7em;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--inchiostro);
+  font-variant-numeric: tabular-nums;
+}
+
+/* myPushop: i negozi vicini (stessa impostazione dei contatti di Relatia): offerta → salvata → in negozio */
+.pr-negozi .ld-lista i {
+  background: linear-gradient(135deg, var(--a), color-mix(in srgb, var(--a) 60%, var(--a2)));
+}
+.pr-negozi .ld-lista u {
+  background: color-mix(in srgb, var(--a) 9%, #fff);
+  color: var(--a);
+}
+.pr-negozi li[data-fase="1"] u {
+  background: color-mix(in srgb, var(--a) 22%, #fff);
+  color: var(--a);
+}
+
+/* Mister Lavaggio: i lavaggi della giornata, in arrivo → lavaggio → fatto */
+.pr-lavaggi li[data-fase="1"] u {
+  background: color-mix(in srgb, var(--a2) 18%, #fff);
+  color: var(--a);
+}
+
+/* meravigliä: le campagne in diretta (stessa impostazione dei contatti di Relatia, con una barra per canale) */
+.pr-campagne .ld-lista li {
+  row-gap: 0.5em;
+}
+.pr-campagne .ld-lista i {
+  background: var(--a2);
+}
+.pr-campagne .ld-lista u {
+  background: color-mix(in srgb, var(--a) 12%, #fff);
+  color: var(--a);
+  font-variant-numeric: tabular-nums;
+}
+.pr-campagne .ld-lista s {
+  grid-column: 1 / -1;
+  height: 0.32em;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(18, 16, 19, 0.08);
+}
+.pr-campagne .ld-lista s b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--a) 45%, #fff), var(--a));
+  transform-origin: left;
+  transition: transform 0.9s var(--molle);
+}
+
+/* ---------------------------------------------------------------- i numeri che girano, come un contatore */
+/* Ogni cifra è una colonna con i numeri da 0 a 9 ripetuti: all'apertura (classe .partiti, messa da schede.js)
+   scorre veloce e si ferma sulla cifra giusta, una dopo l'altra. Richiesta dell'utente: i numeri devono
+   muoversi molto, girare, sembrare importanti. */
+.giri {
+  display: inline-flex;
+  line-height: 1;
+}
+.rl {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+.rl-n {
+  display: block;
+  transition: transform 2.4s cubic-bezier(0.12, 0.86, 0.14, 1);
+  transition-delay: calc(0.25s + var(--k) * 0.14s);
+  will-change: transform;
+}
+.rl-n span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.partiti .rl-n {
+  transform: translateY(calc((30 + var(--d)) * -1em));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .sk * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ap-entra {
+    opacity: 1;
+    transform: none;
+  }
+}

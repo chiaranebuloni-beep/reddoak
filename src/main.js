@@ -508,7 +508,17 @@ pagina.addEventListener("scroll", () => document.body.classList.toggle("scorsa",
 let paginaAperta = false;
 let progettoAperto = null; // l'id del progetto di cui si sta guardando la scheda
 
+// «Chi siamo» è una pagina intera che sale dal basso. La scheda di un progetto invece è un pannello sopra la hall
+// (classe "pannello"): la stanza resta dietro, velata nel colore del progetto, e lo sguardo si gira verso il suo schermo.
+const velo = $("velo");
+velo.addEventListener("click", () => vai("/"));
 function apriPagina(p) {
+  const pannello = !!progettoAperto;
+  if (pannello) pagina.classList.remove("aperta"); // passando da un progetto all'altro il pannello "risalta" di nuovo
+  pagina.classList.toggle("pannello", pannello);
+  document.body.classList.toggle("con-pannello", pannello);
+  velo.hidden = !pannello;
+  velo.style.setProperty("--c", p.colore);
   pagina.innerHTML = p.html;
   const scheda = pagina.querySelector(".sk");
   if (scheda) avviaScheda(scheda); // numeri che salgono e animazione del progetto
@@ -531,10 +541,13 @@ function chiudiPagina() {
   pagina.classList.remove("aperta");
   document.body.classList.remove("scorsa");
   document.body.classList.remove("con-pagina");
+  document.body.classList.remove("con-pannello");
   aggiornaCornice();
   document.title = TITOLO_SITO;
   setTimeout(() => {
-    if (!paginaAperta) pagina.hidden = true;
+    if (paginaAperta) return;
+    pagina.hidden = true;
+    velo.hidden = true;
   }, 520);
 }
 
@@ -571,8 +584,11 @@ function mostraRotta() {
   chiudiMenu();
   progettoAperto = tipo === "progetto" && progetti[id] ? id : null;
   if (tipo === "progetto" && progetti[id]) {
-    vaiAllaVista(id, true); // dietro la pagina c'è lo stand visto da vicino
+    vaiAllaVista(id, true);
     apriPagina(paginaProgetto(id));
+    // dietro il pannello lo sguardo si gira verso lo schermo di quel progetto
+    const quale = punti.findIndex((q) => q.dati.id === id);
+    if (quale >= 0) vaiA(quale);
   } else if (tipo === "stand" && progetti[id]) {
     chiudiPagina();
     vaiAllaVista(id);

@@ -228,45 +228,40 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
 - Pagine dentro il riquadro, sopra la stanza, con indirizzo proprio:
   `/progetti/<id>/` e `/chi-siamo/` (testi in `src/reddoak.js`). Salgono dal
   basso; «Torna nella hall» le chiude.
-- Scheda di un progetto: IN «STILE APPLE» (idea dell'utente del 30/11/2026:
-  «se le schede le facessimo fighe in stile Apple?» … «okai lo facciamo stile
-  figo?»). PER ORA SOLO SU QUESTO MAC: non è online né su GitHub, l'utente non
-  l'ha ancora vista né approvata. `src/schede.js` la costruisce, `src/schede.css`
-  la veste (classi `.ap-…`), `src/schede-dati.js` ha testi e colori. Pagina che
-  scorre, sobria: nero, grigio chiarissimo e bianco, poche parole grandissime
-  al centro (peso 600, minuscolo), tanto vuoto, e il colore del progetto solo
-  come sfumatura nelle parole in evidenza e come alone. Le cose compaiono
-  mentre si scende; niente si muove da solo tranne l'elemento animato. In ordine:
-  1. apertura nera: nome del progetto, titolo enorme, una frase (`intro`), pulsanti;
-  2. «il prodotto»: l'elemento animato (`PRIMO_PIANO` e `VIVI`: il quiz
-     vero/falso per Quiz Patente, le liste «in diretta» per gli altri), grande,
-     con un alone del colore del progetto;
-  3. fascia grigio chiaro «Cosa fa, in breve.» con riquadri bianchi dagli angoli
-     tondi: il TESTO COMPLETO (`desc`), il logo, i tre punti (`punti`: riassunti
-     miei, l'utente deve rivederli);
-  4. fascia nera «I numeri parlano.»: numeri giganti con la sfumatura, che
-     GIRANO come un contatore quando ci si arriva e al passaggio del mouse
-     (`numero()`, classe `.partiti`). Relatia, senza numeri, ha le parole `forza`;
-  5. chiusura chiara: invito, pulsanti e un riquadro nero con il progetto successivo.
-  NIENTE SCHERMATE DEI SITI nelle schede: l'utente le ha fatte togliere il
-  30/11/2026 («togliamo i siti… le schermate dico»). Restano solo
-  nell'immagine di condivisione dei link (`og-<id>.jpg`).
-  Non togliere contenuti dalle schede senza chiederglielo: quando ho accorciato
-  i testi a una frase li ha rivoluti («cancellavi informazioni che servivano»).
-  Per meravigliä il primo numero è «12 mila attività seguite».
-  Un solo carattere in tutto il sito: quello "da macchina da scrivere" è stato
-  bocciato («non c'entra niente»), resta solo nella ghianda.
-  Versioni di prima, in ordine: pagine a tinta piatta con l'arancione di Quiz
-  Patente (odiato: ora il suo colore è il blu dell'app), fondo neutro con il
-  rosso Reddoak, disegni in ASCII art, la copia delle schede del sito Reddoak
-  2, le scenette a forme piatte («troppo bambineschi»), il telefono davanti al
-  sito, le card con una foto presa dal sito, la pagina bianca che scorre a
-  sezioni, la scheda con vetrina 3D, la scheda «a riquadri» su una schermata
-  sola, e la scheda fatta come «Chi siamo» (prima nel colore del progetto, poi
-  con i colori di «Chi siamo»: è quella che il 30/11 è ONLINE). Le ultime
-  quattro sono in `src/vecchie/`.
-  «Prossimo progetto» è anche nella barra rossa in basso a sinistra mentre una
-  scheda è aperta; scorrendo una pagina il logo Reddoak in alto si nasconde.
+- Scheda di un progetto: un PANNELLO SOPRA LA HALL, come le schede di
+  engine.land. PER ORA SOLO SU QUESTO MAC (non online né su GitHub), in attesa
+  che l'utente la veda. Scelte sue del 30/11/2026, dopo aver detto che vuole
+  «coerenza tra le schede e tutto il sito» come fa Engine (la scheda riprende
+  la stanza): pannello sopra la hall; colore = quello dello schermo LED del
+  progetto nella hall (`colore` e `inchiostro` in `src/progetti.js`; per Quiz
+  Patente è l'arancione con scritte blu scuro); dentro: elemento animato,
+  numeri che girano, i tre punti «cosa fa». NON ha voluto il testo lungo.
+  Com'è fatto: `#pagina` con la classe `pannello` (la mette `apriPagina()` in
+  `src/main.js`) sta al centro del riquadro, un po' storto, con la X per
+  chiuderlo; dietro la stanza resta visibile sotto un velo del colore del
+  progetto (`#velo`: toccarlo chiude) e lo sguardo si gira verso lo schermo di
+  quel progetto. Lungo il bordo una banda nera con il nome ripetuto e «✺»,
+  come quelle sugli schermi LED. A sinistra logo in bianco ed elemento animato
+  (`PRIMO_PIANO` e `VIVI` in `src/schede.js`: quiz vero/falso, liste «in
+  diretta»); a destra categoria, titolo in maiuscolo con il carattere dei
+  titoli (`--titoli`, 900), una frase (`intro`), «Cosa fa» (`punti`: riassunti
+  miei, da far rivedere), «I numeri» che girano (`numero()`, classe
+  `.partiti`), pulsanti. Su telefono una colonna, con la banda in alto.
+  «Chi siamo» resta una pagina intera che sale dal basso.
+  NIENTE SCHERMATE DEI SITI nelle schede (tolte su sua richiesta il 30/11).
+  Un solo carattere in tutto il sito; MAI il corsivo.
+  Versioni di prima, in ordine: pagine a tinta piatta, fondo neutro con il
+  rosso, ASCII art, copia delle schede di Reddoak 2, scenette a forme piatte,
+  telefono davanti al sito, card con foto del sito, pagina bianca che scorre,
+  vetrina 3D, «a riquadri», come «Chi siamo» (quella ONLINE il 30/11), e lo
+  «stile Apple» nero con le sfumature del colore del progetto, bocciato appena
+  visto: «ma perché hai fatto i numeri in azzurro?? io vorrei proprio coerenza
+  tra le schede e tutto il sito». Le ultime sono in `src/vecchie/`.
+  LEZIONE: ogni cosa nuova deve usare colori, carattere e pezzi che il sito ha
+  già (rosso Reddoak, colori degli schermi, bande nere con ✺, bollini, titoli
+  900). Non introdurre un'altra "lingua" grafica, nemmeno se è elegante.
+  «Prossimo progetto» è nella barra rossa in basso a sinistra mentre una
+  scheda è aperta.
   Per controllare le schede quando il pannello del browser è nascosto (le foto
   dello schermo restano ferme): fotografarle con Chrome senza finestra
   (`playwright-core`, `chromium.launch({ channel: "chrome" })`) su localhost:3130.
