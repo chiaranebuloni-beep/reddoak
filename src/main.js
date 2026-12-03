@@ -43,11 +43,16 @@ const PITCH_MAX = 0.85; // si può alzare lo sguardo fino al lucernario
 const INQUADRATURE = [
   { finoA: 0.8, fov: 66, pitch: 0, sposta: 0.26 }, // telefono in verticale
   { finoA: 1.25, fov: 66, pitch: 0, sposta: 0.27 }, // finestra quasi quadrata, tablet
-  { finoA: Infinity, fov: 70, pitch: 0.13, sposta: 0 }, // computer: ampia, fa sentire lo spazio grande (approvata così)
+  // computer: zoom sugli schermi, dritti come su telefono, e sguardo FERMO in verticale (richiesta dell'utente del
+  // 3/12: «più zoomato per pc e non darmi la possibilità di vedere il pavimento o il soffitto»). L'inquadratura va
+  // dalla fascia in rovere sopra gli schermi a poco sotto i bollini «VAI!» (resta solo la striscia con i salottini):
+  // prima era ampia (fov 70, sguardo alzato di 0,13), con il soffitto e molto pavimento.
+  { finoA: Infinity, fov: 45, pitch: 0, sposta: 0.22, fermo: true },
 ];
-let pitchVista = 0.13; // lo sguardo "di riposo": un po' verso l'alto, per vedere gli schermi interi e il logo Reddoak
+let pitchVista = 0; // lo sguardo "di riposo"
+let sguardoFermo = false; // vero su computer: si scorre solo di lato, niente su e giù, niente zoom all'indietro
 const PITCH_VICINO = 0.2; // davanti a uno stand: un po' verso l'alto, per vederlo tutto
-const vista = { yaw: 0, pitch: pitchVista, yawArrivo: 0, pitchArrivo: pitchVista, fov: 68, fovArrivo: 68, fovBase: 68 };
+const vista = { yaw: 0, pitch: pitchVista, yawArrivo: 0, pitchArrivo: pitchVista, fov: 45, fovArrivo: 45, fovBase: 45 };
 
 function ridimensiona() {
   const w = Math.max(1, riquadro.clientWidth);
@@ -59,10 +64,27 @@ function ridimensiona() {
   vista.fovBase = scelta.fov;
   vista.pitchArrivo += scelta.pitch - pitchVista;
   pitchVista = scelta.pitch;
+  sguardoFermo = !!scelta.fermo;
+  if (sguardoFermo) vista.pitchArrivo = pitchVista;
   // l'inquadratura spostata verso l'alto, tenendo lo sguardo in piano
   if (scelta.sposta) camera.setViewOffset(w, h, 0, -scelta.sposta * h, w, h);
   else camera.clearViewOffset();
+  if (!ridimensiona.fatto) vista.fov = vista.fovArrivo; // alla partenza lo zoom è già quello giusto, senza movimento
+  ridimensiona.fatto = true;
+  camera.fov = vista.fov; // la camera nasce con un altro angolo: senza questa riga lo zoom di partenza non arrivava
   camera.updateProjectionMatrix();
+  // Con lo zoom del computer i bollini «VAI!» stanno in basso, dove c'era il cartellino «Trascina per scoprire»:
+  // il cartellino si sposta nello spazio tra il bollino di sinistra e quello al centro (gli schermi sono a 36°
+  // l'uno dall'altro), rimpicciolito quanto serve per starci.
+  const cartellino = $("suggerimento");
+  cartellino.classList.toggle("di-lato", sguardoFermo);
+  if (sguardoFermo) {
+    const passo = (h / (2 * Math.tan(THREE.MathUtils.degToRad(scelta.fov) / 2))) * Math.tan(THREE.MathUtils.degToRad(36));
+    const sinistra = Math.max(14, w / 2 - passo + 75); // bordo del riquadro, o il bollino di sinistra se si vede
+    const destra = w / 2 - 80; // il bollino al centro
+    cartellino.style.setProperty("--sg-x", `${Math.round((sinistra + destra) / 2 - w / 2)}px`);
+    cartellino.style.setProperty("--sg-s", THREE.MathUtils.clamp((destra - sinistra) / 430, 0.5, 1).toFixed(3));
+  }
   daDisegnare = true;
 }
 window.addEventListener("resize", ridimensiona);
@@ -83,7 +105,7 @@ canvas.addEventListener("pointermove", (e) => {
   const ora = performance.now();
   const perPixel = THREE.MathUtils.degToRad(vista.fov) / riquadro.clientHeight;
   vista.yawArrivo += dx * perPixel;
-  vista.pitchArrivo = THREE.MathUtils.clamp(vista.pitchArrivo + dy * perPixel, PITCH_MIN, PITCH_MAX);
+  vista.pitchArrivo = sguardoFermo ? pitchVista : THREE.MathUtils.clamp(vista.pitchArrivo + dy * perPixel, PITCH_MIN, PITCH_MAX);
   // velocità smorzata (radianti al millisecondo), usata per lo slancio al rilascio
   trascino.vx = trascino.vx * 0.6 + ((dx * perPixel) / Math.max(8, ora - trascino.t)) * 0.4;
   trascino.x = e.clientX;
@@ -107,7 +129,7 @@ canvas.addEventListener(
   "wheel",
   (e) => {
     e.preventDefault();
-    vista.fovArrivo = THREE.MathUtils.clamp(vista.fovArrivo + e.deltaY * 0.03, vista.fovBase - 24, vista.fovBase + 8);
+    vista.fovArrivo = THREE.MathUtils.clamp(vista.fovArrivo + e.deltaY * 0.03, vista.fovBase - (sguardoFermo ? 12 : 24), vista.fovBase + (sguardoFermo ? 0 : 8));
   },
   { passive: false },
 );

@@ -449,6 +449,12 @@ address {
     opacity 0.4s,
     transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
+/* su computer (hall zoomata) sta di lato, tra due bollini «VAI!»: posizione e misura le dà ridimensiona() */
+.suggerimento.di-lato {
+  width: 430px;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(-50% + var(--sg-x, 0px))) rotate(-2deg) scale(var(--sg-s, 1));
+}
 .suggerimento.via {
   opacity: 0;
   transform: translateX(-50%) translateY(30px) rotate(-2deg);

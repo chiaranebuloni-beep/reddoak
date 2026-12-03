@@ -323,14 +323,23 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   alla volta (`gira()` in `src/main.js`) e spariscono quando da quel lato si è
   arrivati in fondo.
 - Inquadratura della hall secondo la forma del riquadro (`INQUADRATURE` in
-  `src/main.js`). Su telefono e nelle finestre quasi quadrate lo sguardo resta
-  DRITTO, in piano, e l'inquadratura è spostata verso l'alto (`sposta`, come
-  l'obiettivo decentrabile dei fotografi di architettura): gli schermi si
-  vedono di fronte, con le verticali dritte, uno al centro e un po' degli
-  altri ai lati. Storia delle richieste dell'utente su telefono: prima «troppo
+  `src/main.js`). Lo sguardo è sempre DRITTO, in piano, e l'inquadratura è
+  spostata verso l'alto (`sposta`, come l'obiettivo decentrabile dei fotografi
+  di architettura): gli schermi si vedono di fronte, con le verticali dritte.
+  Su telefono e nelle finestre quasi quadrate: uno schermo al centro e un po'
+  degli altri ai lati. Storia delle richieste su telefono: prima «troppo
   pavimento in primo piano» (vista larga), poi «troppo vicino» e «come ripreso
-  dal basso verso l'alto: voglio una visuale dritta, frontale» (zoom con lo
-  sguardo alzato). Sul computer resta com'era, ampia, approvata.
+  dal basso verso l'alto: voglio una visuale dritta, frontale».
+  SU COMPUTER (richiesta del 3/12/2026: «fammelo più zoomato per pc e non darmi
+  la possibilità di vedere il pavimento o il soffitto»): zoom stretto (`fov`
+  45, prima 70), uno schermo intero al centro e metà dei due vicini; in alto
+  l'inquadratura si ferma alla fascia in rovere (niente soffitto), in basso
+  poco sotto i bollini «VAI!» (resta solo la striscia con i salottini). Lo
+  sguardo NON si muove in verticale e con la rotella si può solo avvicinare
+  (`fermo: true` → `sguardoFermo`). Non riallargare e non ridare il su e giù.
+  Con questo zoom il cartellino «Trascina per scoprire» coprirebbe il bollino
+  al centro: su computer sta di lato, tra due bollini (classe `di-lato`,
+  posizione e misura da `ridimensiona()`).
 - POCO MOVIMENTO nella hall (richiesta dell'utente: «mi fa mal la testa se vedo
   le cosine girare e le bande sopra ai LED»). Sugli schermi LED il sito
   ridisegna, FERMI, il logo e le due bande diagonali con nome e categoria
