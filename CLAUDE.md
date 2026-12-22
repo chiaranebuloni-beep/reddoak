@@ -299,6 +299,13 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   in fondo. Le due colonne si sciolgono con `display: contents` e i pezzi si
   riordinano con `order`: l'HTML è lo stesso del computer. Online dal
   22/12/2026 («Sì, pubblica»).
+  SU COMPUTER, FINESTRE BASSE (22/12/2026, «Sì, sistemali»): i pulsanti in
+  fondo al pannello restavano tagliati. Ora il pannello prende più altezza
+  (`max-height: calc(100% - 36px)`), `adattaPannello()` in `src/main.js` lo
+  rimpicciolisce tutto insieme con `zoom` finché entra nel riquadro (mai sotto
+  0,8; lo rifà quando cambia la finestra) e i pulsanti sono attaccati in fondo
+  (`position: sticky`): nelle finestre davvero piccole il resto scorre sotto.
+  Con un pannello aperto, su computer il logo Reddoak in alto si nasconde.
   Per controllare le schede quando il pannello del browser è nascosto (le foto
   dello schermo restano ferme): fotografarle con Chrome senza finestra
   (`playwright-core`, `chromium.launch({ channel: "chrome" })`) su localhost:3130.

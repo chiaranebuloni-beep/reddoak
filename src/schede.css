@@ -330,6 +330,35 @@
   from { opacity: 0; transform: translateY(40px) rotate(2deg); }
 }
 
+@media (min-width: 821px) {
+  /* COMPUTER, finestre basse (22/12/2026): la scheda era più alta del riquadro e i pulsanti in fondo restavano
+     tagliati (bisognava scorrere per trovarli). Ora: il pannello prende più altezza; se ancora non ci sta,
+     adattaPannello() in main.js lo rimpicciolisce tutto insieme («zoom», mai sotto 0,8) finché entra; e i
+     pulsanti restano attaccati in fondo al pannello, sempre in vista: nelle finestre davvero piccole il resto
+     scorre sotto di loro. Il logo Reddoak in alto si nasconde, perché finirebbe sopra le scritte del pannello. */
+  .pagina.pannello {
+    max-height: calc(100% - 36px);
+  }
+  .con-pannello .logo {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pn-destra {
+    padding-bottom: 0;
+  }
+  .pn-azioni {
+    position: sticky;
+    z-index: 3;
+    bottom: 0;
+    margin-top: 0;
+    padding: clamp(18px, 2.2vw, 28px) 0 calc(var(--dentro) + 6px);
+    background: linear-gradient(to top, var(--c) 66%, transparent);
+  }
+  .pn-bottone.vuoto {
+    background: var(--c); /* pieno del colore del pannello: sotto può scorrere il testo */
+  }
+}
+
 @media (max-width: 820px) {
   /* TELEFONO e finestre strette (rifatto il 22/12/2026: all'utente la scatolina storta che scorreva dentro la
      stanza non piaceva). Il pannello è un FOGLIO dritto che sale dal basso e riempie il riquadro, lasciando in

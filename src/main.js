@@ -554,8 +554,43 @@ function apriPagina(p) {
   document.title = progettoAperto ? `${p.titolo} · ${progetti[progettoAperto].categoria} | Reddoak` : `${p.titolo} · Reddoak, dal 2014 app e progetti digitali`;
   paginaAperta = true;
   aggiornaCornice();
+  adattaPannello();
+  pagina.querySelectorAll("img").forEach((img) => img.complete || img.addEventListener("load", adattaPannello, { once: true }));
   requestAnimationFrame(() => requestAnimationFrame(() => pagina.classList.add("aperta")));
 }
+
+// Su computer il pannello di un progetto deve stare tutto nel riquadro, pulsanti compresi: se è più alto, lo si
+// rimpicciolisce tutto insieme (scritte, spazi, elemento animato) finché entra. Mai sotto 0,8: più piccolo non si
+// legge, e allora il resto scorre sotto i pulsanti, che restano attaccati in fondo (schede.css). Su telefono no:
+// lì è un foglio che scorre.
+function adattaPannello() {
+  const pn = pagina.querySelector(".pn");
+  if (!pn) return;
+  pn.style.zoom = "";
+  if (!pagina.classList.contains("pannello") || !matchMedia("(min-width: 821px)").matches) return;
+  // L'altezza vera del pannello si misura togliendogli per un attimo il limite: così non contano i pezzi che
+  // stanno ancora entrando con l'animazione (spostati, farebbero sembrare il contenuto più alto di quello che è).
+  const posto = riquadro.clientHeight - 36; // lo stesso margine di max-height in schede.css
+  pagina.style.maxHeight = "none";
+  if (pagina.offsetHeight > posto) {
+    // si cerca per tentativi la misura più grande che entra (rimpicciolendo le righe vanno meno a capo, quindi
+    // l'altezza non scende in proporzione)
+    const entra = (zoom) => ((pn.style.zoom = zoom.toFixed(3)), pagina.offsetHeight <= posto);
+    let piccolo = 0.8;
+    let grande = 1;
+    if (entra(piccolo)) {
+      for (let giro = 0; giro < 5; giro++) {
+        const meta = (piccolo + grande) / 2;
+        if (entra(meta)) piccolo = meta;
+        else grande = meta;
+      }
+      entra(piccolo);
+    }
+  }
+  pagina.style.maxHeight = "";
+}
+new ResizeObserver(adattaPannello).observe(riquadro);
+document.fonts?.ready.then(adattaPannello);
 
 function chiudiPagina() {
   if (!paginaAperta) return;
