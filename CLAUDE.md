@@ -288,6 +288,17 @@ barra con le tre righe e menu a tutto schermo, schermata di caricamento):
   900). Non introdurre un'altra "lingua" grafica, nemmeno se è elegante.
   «Prossimo progetto» è nella barra rossa in basso a sinistra mentre una
   scheda è aperta.
+  SU TELEFONO (rifatto il 22/12/2026: «fammi le pagine dei singoli progetti
+  più fighe da mobile perché non mi piacciono»; fino a 820 px di larghezza,
+  blocco `@media` in `src/schede.css`): non più la scatolina storta che
+  scorreva dentro la stanza, ma un FOGLIO dritto che sale dal basso e riempie
+  il riquadro, con in alto una striscia di hall e il logo Reddoak. Ordine:
+  banda nera con la X (ferma in alto mentre si scorre), logo, titolo grande,
+  frase, numeri su tessere nere e bianche a scacchiera un po' storte, elemento
+  animato, i tre punti ognuno nel suo riquadro scuro, pulsanti sempre in vista
+  in fondo. Le due colonne si sciolgono con `display: contents` e i pezzi si
+  riordinano con `order`: l'HTML è lo stesso del computer. Online dal
+  22/12/2026 («Sì, pubblica»).
   Per controllare le schede quando il pannello del browser è nascosto (le foto
   dello schermo restano ferme): fotografarle con Chrome senza finestra
   (`playwright-core`, `chromium.launch({ channel: "chrome" })`) su localhost:3130.
